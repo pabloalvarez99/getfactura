@@ -5,7 +5,7 @@ getfactura keeps its domain terms, user messages, comments and documents in Span
 ## Setup
 
 - Rust 1.95.0, pinned in `rust-toolchain.toml`, and a C compiler (SQLite is built from source).
-- Tests also need Python 3, `openssl`, `xmllint` and `xmlsec1`. The first run downloads the SII XML schemas, so it needs network access.
+- Tests also need Python 3, `openssl`, `xmllint`, `xmlsec1`, and `pdftotext` and `pdfimages` (poppler-utils). The first run downloads the SII XML schemas, so it needs network access.
 - Node.js, only for the web UI tests in `crates/api/ui/ejemplos/`.
 - macOS 14 and Xcode, only for the apps in `apps/`.
 

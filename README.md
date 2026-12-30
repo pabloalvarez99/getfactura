@@ -51,7 +51,7 @@ cargo build --locked -p getfactura
 cargo test --locked --workspace
 ```
 
-Fiscal tests require `python3`, `openssl`, `xmllint`, and `xmlsec1`. They download the SII schemas when the local copies are missing. Linux disk-full tests require `unshare`, `mount`, and permission to create an unprivileged user namespace.
+Fiscal tests require `python3`, `openssl`, `xmllint`, `xmlsec1`, and `pdftotext` and `pdfimages` from poppler-utils. They download the SII schemas when the local copies are missing. Linux disk-full tests require `unshare`, `mount`, and permission to create an unprivileged user namespace.
 
 For repeated interruption and recovery tests against the release binary, run `bash herramientas/probar-cortes.sh`.
 

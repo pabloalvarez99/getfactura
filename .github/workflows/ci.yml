@@ -20,10 +20,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install XML tools
+      - name: Install the programs the tests call
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-utils xmlsec1 openssl
+          sudo apt-get install -y libxml2-utils xmlsec1 openssl poppler-utils
       - name: Install the pinned toolchain
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -37,4 +37,8 @@ jobs:
           key: sii-${{ hashFiles('herramientas/bajar-sii.py') }}
       - run: cargo fmt --all --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      # The disk-full tests mount a small tmpfs inside an unprivileged user namespace. Ubuntu 24.04
+      # blocks those with AppArmor. This lifts the restriction on this throwaway CI machine only.
+      - name: Allow unprivileged user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: cargo test --locked --workspace --no-fail-fast
