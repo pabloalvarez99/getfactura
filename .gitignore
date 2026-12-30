@@ -10,9 +10,6 @@
 .env.*
 !.env.example
 .DS_Store
-
-# notas de trabajo
-AVANCE.md
 __pycache__/
 
 # archivos del SII: los baja herramientas/bajar-sii.py

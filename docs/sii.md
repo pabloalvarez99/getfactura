@@ -1,39 +1,30 @@
-# Qué pide el SII para facturar de verdad
+# Qué exige el SII para emitir documentos electrónicos
 
-Documento para decidir la etapa 4. La emisión se programa **solo con datos inventados**; getfactura no se conecta al SII. La recomendación 1 quedó reemplazada por eso.
-Todas las fuentes se miraron el **2026-12-23**; están al final, con su fecha de publicación. Lo que no se pudo confirmar en una fuente oficial dice **SIN CONFIRMAR**. Lo que dice **Opinión** es nuestro.
+Referencia para quien trabaja en getfactura. getfactura no se conecta al SII: solo hace documentos de prueba con datos inventados ([contrato fiscal](./contrato-fiscal.md)).
 
-## 1. Resumen para decidir
+Las fuentes se consultaron el **2026-12-23** y están al final, con su fecha de publicación. Lo que no se pudo confirmar en una fuente oficial dice **SIN CONFIRMAR**. Esto no es asesoría tributaria: las reglas cambian y manda lo que publique el SII.
 
-1. **Recomendación (opinión): no hacer la etapa 4 todavía.** Terminar las etapas 1 a 3 y facturar mientras tanto en el sistema gratuito del SII.
-2. Se puede hacer con software propio: la ley lo permite y el camino es público [F1][F2].
-3. En plata cuesta poco: el certificado digital es el único pago que encontramos. El costo grande es construir y mantener.
-4. La autorización es **por contribuyente**: cada empresa postula, prueba y recibe su propia resolución [F3]. Con dos negocios, el trámite se hace dos veces.
-5. Depende del SII: postulación, folios, revisión de cada prueba y resolución. No publica un plazo total que hayamos encontrado.
-6. Depende del dueño: certificado, inicio de actividades, no tener pendientes con el SII y guardar todo seis años.
-7. Nuestro cálculo calza, salvo tres casos por confirmar: el redondeo del IVA, el descuento que redondea a 0 y el precio 0. Hay que achicar largos, bajar de 100 a 60 ítems y agregar datos que hoy no existen.
-8. Las reglas se están moviendo: formato nuevo en febrero, validaciones nuevas en septiembre y más datos de transporte, con plazos en noviembre de 2026, enero y mayo de 2027 (sección 4) [F4][F5][F6].
-9. No informar o no entregar documentos tiene multa y clausura de hasta 20 días. Repetirlo tiene además **pena de presidio o relegación** [F7]. No es una función más.
-10. Convendría reconsiderar si el negocio factura tanto que copiar a mano al sitio del SII sale más caro que mantener esto.
-
-## 2. Qué necesita el negocio
+## 1. Requisitos para emitir con software propio
 
 | Qué | Quién lo da | Costo | Fuente |
 |---|---|---|---|
 | Inicio de actividades vigente, en primera categoría | SII, por internet | No vimos cobro publicado. **SIN CONFIRMAR** | [F3][F8] |
 | Ser contribuyente de IVA, con verificación positiva de actividades | SII | Igual que arriba | [F3][F9] |
-| Representante legal y firmantes sin situaciones pendientes con el SII | El dueño | — | [F3] |
+| Representante legal y firmantes sin situaciones pendientes con el SII | La empresa | — | [F3] |
 | Certificado digital, uno por persona que firma | Empresa acreditada por el SII. La lista oficial nombra 8 | Ver abajo | [F10][F2] |
 | Autorización para facturar con software propio | SII, por resolución, después de certificar | Solo el certificado y el software | [F3][F9] |
 | Folios (archivo CAF), por tipo de documento | SII, por internet y con certificado | No vimos cobro publicado. **SIN CONFIRMAR** | [F2][F11] |
 
-- **Precio del certificado: SIN CONFIRMAR.** El SII no lo publica. Según resultados de búsqueda de sitios comerciales ([ejemplo](https://granloop.com/blog/certificado-digital-sii)), va de $8.000 a $16.000 más IVA por un año. No lo verificamos con los vendedores.
+- **Precio del certificado: SIN CONFIRMAR.** El SII no lo publica.
 - **Folios:** el SII puede dar menos de los pedidos [F2]. Los que dan derecho a crédito fiscal **vencen a los seis meses**. Los vencidos se rechazan y hay que anularlos [F11].
 - **El CAF trae una llave privada.** Quien la tenga puede timbrar. El SII exige guardarla con acceso restringido [F2].
 
-**La alternativa gratuita.** El SII ofrece su propio sistema. Pide inicio de actividades vigente, primera categoría, certificado y un computador con internet [F12]. No exige certificar un software.
+La ley permite usar software propio [F1][F2]. La autorización es por contribuyente: cada empresa postula, prueba y recibe su propia resolución [F3].
 
-## 3. Certificación: de la prueba al real
+El SII ofrece además un sistema gratuito. Pide inicio de actividades vigente, primera categoría, certificado y un computador con internet [F12]. No exige certificar un software.
+
+## 2. Certificación
+
 Postula el representante legal, con certificado digital [F3]. Después vienen seis pasos en el ambiente de prueba [F3][F13]:
 
 1. **Set de prueba.** El SII entrega datos únicos para cada postulante y hay que enviarle los documentos sin rechazos ni reparos. Plazo: 2 meses desde que se baja el set; si vence, se pide otro.
@@ -45,7 +36,7 @@ Postula el representante legal, con certificado digital [F3]. Después vienen se
 
 Seis meses sin actividad en el ambiente de prueba, y hay que postular de nuevo [F13].
 
-**Qué cambia al pasar al real:**
+En el ambiente real:
 - Los documentos tienen efecto legal desde el período que fija la resolución [F3].
 - Se piden folios reales, y cada folio se usa una sola vez [F14].
 - El documento impreso lleva número y año de la resolución [F15].
@@ -53,59 +44,64 @@ Seis meses sin actividad en el ambiente de prueba, y hay que postular de nuevo [
 
 Quien ya está autorizado y cambia a software propio no postula de nuevo, pero puede usar los sets de prueba [F16].
 
-## 4. Formato y comparación con nuestro contrato
+## 3. Formato
 
-Tipos: **33** factura, **34** factura exenta, **56** nota de débito, **61** nota de crédito [F4]. El documento es un XML con folio, timbre electrónico y firma [F2]. La versión vigente del formato es la 2.5, de febrero de 2026.
+Tipos de factura y notas: **33** factura, **34** factura exenta, **56** nota de débito, **61** nota de crédito [F4]. El documento es un XML con folio, timbre electrónico y firma [F2]. La versión del formato es la 2.5, de febrero de 2026.
 
 ### Cálculo
 
-| Tema | SII | Nosotros | ¿Calza? |
-|---|---|---|---|
-| Línea | precio × cantidad − descuento + recargo [F4] | igual, sin recargos | Sí |
-| Montos en pesos | enteros, hasta 18 dígitos [F17] | CLP sin decimales | Sí. Con 60 ítems caben; con 100 al máximo, no |
-| Neto y exento | suma de líneas menos descuentos globales, por separado [F4] | igual, por grupo | Sí |
-| IVA | neto × tasa, sobre el total [F4] | igual, sobre la base del grupo | Sí |
-| **Redondeo del IVA** | el formato no dice cómo redondear | la mitad se aleja del cero | **SIN CONFIRMAR.** Se resuelve con el set de prueba |
-| Descuento global con líneas afectas y exentas | una línea de descuento para cada grupo [F4] | un solo porcentaje, calculado por grupo | Sí, se escribe como dos líneas |
-| Descuento de línea en porcentaje | debe ir también el monto [F4]; el esquema no admite 0 [F17] | puede redondearse a 0 | Falta decidir ese caso |
+| Tema | SII | getfactura |
+|---|---|---|
+| Línea | precio × cantidad − descuento + recargo [F4] | igual, sin recargos |
+| Montos en pesos | enteros, hasta 18 dígitos [F17] | CLP sin decimales |
+| Neto y exento | suma de líneas menos descuentos globales, por separado [F4] | igual, por grupo |
+| IVA | neto × tasa, sobre el total [F4] | igual, sobre la base del grupo |
+| Redondeo del IVA | el formato no dice cómo redondear. **SIN CONFIRMAR** | la mitad se aleja del cero |
+| Descuento global con líneas afectas y exentas | una línea de descuento para cada grupo [F4] | un porcentaje, calculado por grupo |
+| Descuento de línea en porcentaje | debe ir también el monto [F4]; el esquema no admite 0 [F17] | |
 
-El formato dice que un IVA que no cuadra no se rechaza, sino que se corrige con nota [F4]. La resolución de septiembre de 2026 define los estados «aceptado con reparos» (por ejemplo, por decimales que no cuadran) y «rechazado», que ya se usaban [F3], y anuncia más validaciones por fases [F5]. No hay que confiar en la tolerancia.
+El formato dice que un IVA que no cuadra no se rechaza, sino que se corrige con nota [F4]. La resolución de septiembre de 2026 define los estados «aceptado con reparos» (por ejemplo, por decimales que no cuadran) y «rechazado», que ya se usaban [F3], y anuncia más validaciones por fases [F5].
 
 ### Límites
 
-Los del SII salen del formato 2.5 [F4]; el mínimo del precio, del esquema [F17].
+Los del SII salen del formato 2.5 [F4]; el mínimo del precio, del esquema [F17]. La segunda columna son los límites de un borrador ([contrato](./contrato.md), sección 2). Los del SII se revisan al hacer un documento de prueba, antes de tomar un folio.
 
-| Dato | SII | Nosotros | Cambio |
-|---|---|---|---|
-| Ítems | 1 a 60, y que quepan en una hoja | 0 a 100 | Bajar a 60 |
-| Cantidad | 12 enteros, 6 decimales | 6 enteros, 4 decimales | Ninguno |
-| Precio | 12 enteros, 6 decimales; si se informa, mayor que 0 | 10 enteros, 4 decimales; acepta 0 | Definir qué se informa con precio 0 |
-| Porcentaje | 2 decimales | 2 decimales | Ninguno |
-| Descripción | nombre de 80, más descripción adicional de 1000 | 200 en un campo | Repartir en dos campos |
-| Razón social | 100 | 100 | Ninguno |
-| Giro | 80 emisor, 40 cliente | 100 | Achicar |
-| Dirección | 60 emisor, 70 cliente | 100 | Achicar |
-| Comuna | 20 | 100 | Achicar |
-| Correo | 80 | 100 | Achicar |
-| Teléfono del emisor | 20 | 30 | Achicar |
-| RUT | cuerpo entre 100.000 y 99 millones | de 1 a 8 dígitos | Subir el mínimo |
-| Fecha | 2003-04-01 a 2050-12-31 | sin límite | Agregar el rango |
-| Letras | ISO-8859-1 [F2] | cualquiera, con emojis | Rechazar o reemplazar |
+| Dato | SII | Borrador de getfactura |
+|---|---|---|
+| Ítems | 1 a 60, y que quepan en una hoja | 0 a 100 |
+| Cantidad | 12 enteros, 6 decimales | 6 enteros, 4 decimales |
+| Precio | 12 enteros, 6 decimales; si se informa, mayor que 0 | 10 enteros, 4 decimales; acepta 0 |
+| Porcentaje | 2 decimales | 2 decimales |
+| Descripción | nombre de 80, más descripción adicional de 1000 | 200 en un campo |
+| Razón social | 100 | 100 |
+| Giro | 80 emisor, 40 cliente | 100 |
+| Dirección | 60 emisor, 70 cliente | 100 |
+| Comuna | 20 | 100 |
+| Correo | 80 | 100 |
+| Teléfono del emisor | 20 | 30 |
+| RUT | cuerpo entre 100.000 y 99 millones | de 1 a 8 dígitos |
+| Fecha | 2003-04-01 a 2050-12-31 | sin límite |
+| Letras | ISO-8859-1 [F2] | cualquiera, con emojis |
 
 El nombre del ítem debe ser claro, en castellano y sin abreviaturas confusas. Si pasa de 80 caracteres, sigue en la descripción adicional [F18].
 
-### Lo que no tenemos
+### Otros datos del documento
 
 - Código de actividad económica del emisor, forma de pago y tipo de venta [F4].
-- Tipo de documento. Si todos los ítems son exentos, debe ser 34 y no 33 [F4].
-- **Notas 56 y 61.** Son documentos nuevos. Deben nombrar el documento que corrigen y decir si lo anulan, corrigen un texto o corrigen montos [F4].
-- Datos de transporte si la factura acompaña mercadería: origen, destino, chofer, transportista y patente. No se exigen si el comprador la retira en el local [F6]. **Las dos fuentes de F6 no dicen lo mismo sobre el plazo:**
+- Si todos los ítems son exentos, el tipo es 34 y no 33 [F4].
+- Las notas 56 y 61 nombran el documento que corrigen y dicen si lo anulan, corrigen un texto o corrigen montos [F4].
+- La impresión oficial lleva el timbre y una copia «CEDIBLE» [F15].
+
+### Datos de transporte
+
+getfactura no los pide.
+
+- Se piden si la factura acompaña mercadería: origen, destino, chofer, transportista y patente. No se exigen si el comprador la retira en el local [F6]. **Las dos fuentes de F6 no dicen lo mismo sobre el plazo:**
   - Resolución 144: rige desde el **1 de noviembre de 2026**. Solo aplaza al 1 de mayo de 2027 la guía tercerizada y la integración entre sistemas (N° 18). Si falta un dato, el documento debe decirlo.
   - Aviso del SII: desde noviembre, solo quien ya tenga los datos. El plazo para adaptar los sistemas es el **1 de mayo de 2027**, también si falta información.
-  - Ambas: hasta el **31 de enero de 2027** hay que informar al SII el modelo de transporte. Si no se informa, queda como autogestionado (N° 16). Corre aunque no se use getfactura.
-- Folios, timbre, firma, envío, estados del SII e impresión oficial con copia «CEDIBLE» [F2][F15].
+  - Ambas: hasta el **31 de enero de 2027** hay que informar al SII el modelo de transporte. Si no se informa, queda como autogestionado (N° 16).
 
-## 5. Lo que sigue después de facturar
+## 4. Obligaciones después de emitir
 
 | Obligación | Plazo o regla | Fuente |
 |---|---|---|
@@ -120,22 +116,17 @@ El nombre del ítem debe ser claro, en castellano y sin abreviaturas confusas. S
 | Conservar | El XML, **seis años** | [F23][F21] |
 | Mostrar al SII | De inmediato los del período y los dos anteriores; 10 días hábiles los demás | [F14] |
 
-No informar o no entregar documentos se multa con 50 % a 500 % de la operación, con un mínimo de 2 UTM y un máximo de 40 UTA, más clausura de hasta 20 días. Durante la clausura tampoco se permite emitir. **Si se repite, se suma presidio o relegación menor en su grado máximo:** basta con dos infracciones separadas por tres años o menos [F7].
+No informar o no entregar documentos se multa con 50 % a 500 % de la operación, con un mínimo de 2 UTM y un máximo de 40 UTA, más clausura de hasta 20 días. Durante la clausura tampoco se permite emitir. Si se repite, se suma presidio o relegación menor en su grado máximo: basta con dos infracciones separadas por tres años o menos [F7].
 
-## 6. Riesgos y dudas abiertas (opinión)
-- **Mantenerlo es para siempre.** Un cambio del SII puede impedir facturar hasta que alguien actualice el programa.
-- **Un solo computador.** Hoy el programa es local. Si se pierde el disco, se pierden folios, llaves y documentos: habría que tener respaldo cifrado fuera del equipo.
-- **Folio repetido o perdido.** Restaurar un respaldo viejo podría usar un folio dos veces. Hay que resolverlo antes de escribir código.
-- **Sin internet no se envía.** Solo vimos una excepción: mercadería en tránsito sin cobertura [F6].
-- **Datos delicados.** Con el certificado y su clave, otra persona puede firmar por el dueño.
+## 5. Sin confirmar
 
-Dudas para el SII o el contador:
-1. ¿Cómo se redondea el IVA y cuánta diferencia se tolera?
-2. Si el mismo programa lo usan varias empresas, ¿cada una repite toda la certificación? Lo publicado apunta a que sí.
-3. ¿Cuánto demora hoy la autorización completa? El manual disponible es de 2009.
-4. ¿Cuántas muestras impresas se piden hoy?
-5. ¿Qué esquema XML rige? El que pudimos leer es de 2011 y no trae los campos de 2026.
-6. ¿El negocio despacha mercadería con la factura? Si es así, ¿qué plazo vale para los datos de transporte: el de la resolución o el del aviso?
+- Cómo se redondea el IVA y cuánta diferencia se tolera.
+- Si varias empresas usan el mismo programa, si cada una repite la certificación completa. Lo publicado apunta a que sí.
+- Cuánto demora hoy la autorización. El manual disponible es de 2009.
+- Cuántas muestras impresas se piden hoy.
+- Qué esquema XML rige. El que se pudo leer es de 2011 y no trae los campos de 2026.
+- Qué plazo vale para los datos de transporte: el de la resolución o el del aviso.
+- Si el envío puede esperar cuando no hay internet. La única excepción encontrada es mercadería en tránsito sin cobertura [F6].
 
 ## Fuentes
 
