@@ -4,7 +4,7 @@ Son archivos del SII: **no van en este repositorio** y la licencia MIT no los cu
 
 | Carpeta | Archivo del SII | Fecha de los archivos |
 |---|---|---|
-| `dte/` | `schema_dte.zip` | 2026-02-19 |
+| `dte/` | `schema_dte.zip` | 2026-11-26 |
 | `boleta/` | `schema_envio_bol.zip` | 2024-12-05 (`xmldsignature`: 2023-05-31) |
 | `../tests/oficial/` | `ejemplo_xml.zip` | 2003-10-13 |
 

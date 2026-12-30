@@ -20,11 +20,11 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent / "crates/fiscal"
 
 # zip: (suma del zip, {archivo de dentro: (dónde queda, suma)})
 ARCHIVOS = {
-    "schema_dte.zip": ("59429e27879824e9eecb0942cee733f7cf93cb61f8b80d5f5a34bcd22b6c5bee", {
-        "DTE_v10.xsd": ("esquemas/dte/DTE_v10.xsd", "85518401b7dddac1bc0b7b99646a1ce353a4afa645344ea5f10af3a2e6676b37"),
-        "EnvioDTE_v10.xsd": ("esquemas/dte/EnvioDTE_v10.xsd", "33ea8dd38c895c359dddbcd21feb5acf8a4717f7f67524a6b0dd9a83d76920eb"),
-        "SiiTypes_v10.xsd": ("esquemas/dte/SiiTypes_v10.xsd", "ce9a84bde70aa9d0f9269d99acd3b0ea81d868022517ac31064b6cdfa0c45bdf"),
-        "xmldsignature_v10.xsd": ("esquemas/dte/xmldsignature_v10.xsd", "427e3225cd379ae92bae464b892dbf964665af92d453ac61774cffab38b95edb"),
+    "schema_dte.zip": ("406b5d6abafc040bc05dd10803cc6041fd5f05c8259e9804d907b6e9d738fa7a", {
+        "schema_dte/DTE_v10.xsd_dte": ("esquemas/dte/DTE_v10.xsd", "839ac34e3f765b831a13d9bc128a68a37f74198fb772c3f9d97967615664f5a8"),
+        "schema_dte/EnvioDTE_v10.xsd_dte": ("esquemas/dte/EnvioDTE_v10.xsd", "33ea8dd38c895c359dddbcd21feb5acf8a4717f7f67524a6b0dd9a83d76920eb"),
+        "schema_dte/SiiTypes_v10.xsd_dte": ("esquemas/dte/SiiTypes_v10.xsd", "2576d7f7a99668a09a383af6a742a39564d820dacd02326ab1435f3bde68a52c"),
+        "schema_dte/xmldsignature_v10.xsd_dte": ("esquemas/dte/xmldsignature_v10.xsd", "427e3225cd379ae92bae464b892dbf964665af92d453ac61774cffab38b95edb"),
     }),
     "schema_envio_bol.zip": ("8ae0bda6fc86a7656f4b5a18e6e5664ae463422c9786d9e6893c57efa150ac8e", {
         "EnvioBOLETA_v11.xsd": ("esquemas/boleta/EnvioBOLETA_v11.xsd", "e0fbbaf70b0ac8ea2c0ac2310edac41bdd3773cef20fccf6d97e5b92ebeedaa9"),
