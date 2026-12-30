@@ -253,6 +253,8 @@ fn arreglar(m: &Mesa) {
 /// ellos y se puede reanudar y emitir. El ilegible se dice, y no sale solo aunque se repare.
 #[test]
 fn en_una_copia_uno_ilegible_no_frena_a_nadie() {
+    // Con la semilla fija, al reanudar toca preguntar por otro antes de enviar el nuevo.
+    super::semilla_de_las_esperas(2);
     for como in ["por_enviar", "enviando", "sin_saber", "reintento"] {
         let m = Mesa::nueva();
         let otros = [m.factura("e", "2"), sin_saber(&m, "f", "3")];
@@ -304,7 +306,15 @@ fn en_una_copia_uno_ilegible_no_frena_a_nadie() {
         m.almacen.reanudar(&usados, AHORA).unwrap();
         let nuevo = m.factura("e", "9");
         m.pedir(&nuevo);
-        let tarea = m.espera_lo_que_toca();
+        // Las preguntas pendientes de los otros pueden tocar antes: cuándo, depende del azar.
+        let tarea = loop {
+            let tarea = m.espera_lo_que_toca();
+            if tarea.toca == Toca::Enviar {
+                break tarea;
+            }
+            assert!(otros.contains(&tarea.documento_id), "{como}");
+            m.contestan(&tarea, Hecho::NoSeEntendio);
+        };
         let (tarea, _) = m.sale(&tarea);
         assert_eq!(tarea.documento_id, nuevo, "{como}");
         m.contestan(&tarea, recibido(5));
