@@ -30,6 +30,23 @@ impl Foto {
     }
 }
 
+/// `v1.respaldo` con sus repeticiones al día. Al arrancar, el programa borra las de más de 7 días,
+/// y las de ese archivo tienen fecha fija: sin esto, lo que se compara cambia según cuándo se corra.
+pub fn v1_al_dia() -> Vec<u8> {
+    let carpeta = tempdir().expect("carpeta");
+    let base = carpeta.path().join(BASE);
+    let v1 = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../crates/storage/tests/respaldos/v1.respaldo"
+    );
+    fs::copy(v1, &base).expect("copiar");
+    let con = Connection::open(&base).expect("abrir");
+    let cuantas = con.execute("UPDATE repeticiones SET creada_en = unixepoch()", []);
+    assert!(cuantas.expect("repeticiones") > 0);
+    drop(con);
+    fs::read(base).expect("leer")
+}
+
 /// Todo lo que tiene esa base, leído de una copia, y cuántas sesiones.
 pub fn foto(carpeta: &Path, nombre: &str) -> (Foto, usize) {
     let copia = tempdir().expect("copia");
@@ -438,14 +455,10 @@ fn corte_al_restaurar_sobre_una_base_danada() {
 fn corte_al_cambiar_de_version() {
     let carpeta = tempdir().expect("carpeta");
     let datos = carpeta.path();
-    let v1 = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../crates/storage/tests/respaldos/v1.respaldo"
-    );
     // Más datos, y una parte solo en el -wal, como la deja un corte.
     let taller = tempdir().expect("taller");
     let base = taller.path().join(BASE);
-    fs::copy(v1, &base).expect("copiar");
+    fs::write(&base, v1_al_dia()).expect("copiar");
     let con = Connection::open(&base).expect("abrir");
     con.execute_batch("PRAGMA journal_mode = wal; PRAGMA wal_autocheckpoint = 0;")
         .expect("wal");

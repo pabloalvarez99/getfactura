@@ -319,11 +319,7 @@ fn el_disco_falla_en_cada_paso_de_respaldar() {
     ignore = "solo en Linux: el disco falla con LD_PRELOAD"
 )]
 fn el_disco_falla_en_cada_paso_de_cambiar_de_version() {
-    let v1 = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../crates/storage/tests/respaldos/v1.respaldo"
-    );
-    let antes = BTreeMap::from([(BASE.to_string(), fs::read(v1).expect("leer"))]);
+    let antes = BTreeMap::from([(BASE.to_string(), v1_al_dia())]);
     let fuera = tempdir().expect("carpeta");
     let capa = compilar(fuera.path(), "disco/falla.c");
     let abrir = |rango| {
