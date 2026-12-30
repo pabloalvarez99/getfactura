@@ -137,7 +137,11 @@ ABRIR(open64)
 int statx(int en, const char *ruta, int modo, unsigned que, struct statx *datos) {
     static int (*real)(int, const char *, int, unsigned, struct statx *);
     if (!real) *(void **)&real = dlsym(RTLD_NEXT, "statx");
-    int toca = ruta && (*ruta ? le_toca("statx", ruta, EIO) : le_toca_a("statx", en, EIO));
+    /* glibc declara `ruta` como nunca nula, pero el núcleo la admite y hay quien pregunta así. Sin
+     * `volatile`, gcc avisa de la comparación y puede borrarla. */
+    const char *volatile sin_promesa = ruta;
+    const char *dada = sin_promesa;
+    int toca = dada && (*dada ? le_toca("statx", dada, EIO) : le_toca_a("statx", en, EIO));
     return toca ? -1 : real(en, ruta, modo, que, datos);
 }
 char *realpath(const char *ruta, char *real_) {
