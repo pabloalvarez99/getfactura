@@ -196,21 +196,29 @@ fn revisar_xml(tipo: u32, xml: &[u8]) {
     let lineas = lineas.join("\n");
     let texto = format!("-----BEGIN CERTIFICATE-----\n{lineas}\n-----END CERTIFICATE-----\n");
     fs::write(&pem, texto).expect("escribir");
-    let verificar = [
-        "--verify",
-        "--lax-key-search",
+    // `--lax-key-search` existe desde xmlsec 1.3, y ahí hace falta. La 1.2 no la conoce.
+    let version = Command::new("xmlsec1").arg("--version").output();
+    let vieja = version
+        .expect("xmlsec1")
+        .stdout
+        .starts_with(b"xmlsec1 1.2.");
+    let mut verificar = vec!["--verify"];
+    if !vieja {
+        verificar.push("--lax-key-search");
+    }
+    verificar.extend([
         "--pubkey-cert-pem",
         pem.to_str().expect("ruta"),
         "--id-attr:ID",
         "http://www.sii.cl/SiiDte:Documento",
         "--node-xpath",
         "//*[local-name()='DTE']/*[local-name()='Signature']",
-    ];
+    ]);
     correr_programa("xmlsec1", &[&verificar[..], &[ruta]].concat());
     // Y sí reclama si cambia un monto.
     let malo = plano.replacen("<MntTotal>", "<MntTotal>1", 1);
     fs::write(ruta, malo.chars().map(|c| c as u8).collect::<Vec<_>>()).expect("escribir");
-    let salida = Command::new("xmlsec1").args(verificar).arg(ruta).output();
+    let salida = Command::new("xmlsec1").args(&verificar).arg(ruta).output();
     assert!(!salida.expect("xmlsec1").status.success());
 }
 

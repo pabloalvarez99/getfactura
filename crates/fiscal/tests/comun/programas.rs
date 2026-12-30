@@ -67,6 +67,17 @@ pub fn xmllint(xml: &[u8], nombre: &str) -> Result<(), String> {
     if bien { Ok(()) } else { Err(avisos) }
 }
 
+/// `--lax-key-search` existe desde xmlsec 1.3, y ahí hace falta. La 1.2 ya busca así y no la conoce.
+fn busqueda_laxa() -> &'static [&'static str] {
+    let version = Command::new("xmlsec1").arg("--version").output();
+    let version = version.expect("esta prueba necesita xmlsec1").stdout;
+    if version.starts_with(b"xmlsec1 1.2.") {
+        &[]
+    } else {
+        &["--lax-key-search"]
+    }
+}
+
 /// Revisa con xmlsec1 la firma que cuelga de `padre`, con la llave de `certificado` (DER).
 pub fn xmlsec1(xml: &[u8], padre: &str, certificado: &[u8]) -> Result<(), String> {
     let carpeta = tempfile::tempdir().expect("carpeta");
@@ -77,11 +88,10 @@ pub fn xmlsec1(xml: &[u8], padre: &str, certificado: &[u8]) -> Result<(), String
     };
     let (xml, certificado) = (ruta("xml", xml), ruta("certificado", certificado));
     let firma = format!("//*[local-name()='{padre}']/*[local-name()='Signature']");
-    let (bien, _, avisos) = correr(
-        "xmlsec1",
+    let opciones = [
+        &["--verify"],
+        busqueda_laxa(),
         &[
-            "--verify",
-            "--lax-key-search",
             "--pubkey-cert-der",
             &certificado,
             "--id-attr:ID",
@@ -92,8 +102,9 @@ pub fn xmlsec1(xml: &[u8], padre: &str, certificado: &[u8]) -> Result<(), String
             &firma,
             &xml,
         ],
-        b"",
-    );
+    ]
+    .concat();
+    let (bien, _, avisos) = correr("xmlsec1", &opciones, b"");
     if bien { Ok(()) } else { Err(avisos) }
 }
 
