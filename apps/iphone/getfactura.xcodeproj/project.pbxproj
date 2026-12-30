@@ -1,0 +1,515 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		6F0000000000000000000001 /* Comun en getfactura */ = {isa = PBXBuildFile; productRef = 6F0000000000000000000002 /* Comun para getfactura */; };
+		6F0000000000000000000002 /* Comun para getfactura */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Comun;
+		};
+		6F0000000000000000000003 /* producto getfactura */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = getfactura.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		6F0000000000000000000004 /* carpeta getfactura */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sources/App;
+			sourceTree = "<group>";
+		};
+		6F0000000000000000000005 /* fuentes getfactura */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000006 /* bibliotecas getfactura */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F0000000000000000000001 /* Comun en getfactura */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000007 /* recursos getfactura */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000009 /* target getfactura */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F0000000000000000000008 /* configuraciones getfactura */;
+			buildPhases = (
+				6F0000000000000000000005 /* fuentes getfactura */,
+				6F0000000000000000000006 /* bibliotecas getfactura */,
+				6F0000000000000000000007 /* recursos getfactura */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6F0000000000000000000004 /* carpeta getfactura */,
+			);
+			name = getfactura;
+			packageProductDependencies = (
+				6F0000000000000000000002 /* Comun para getfactura */,
+			);
+			productName = getfactura;
+			productReference = 6F0000000000000000000003 /* producto getfactura */;
+			productType = "com.apple.product-type.application";
+		};
+		6F000000000000000000000A /* Debug getfactura */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		6F000000000000000000000B /* Release getfactura */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		6F0000000000000000000008 /* configuraciones getfactura */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F000000000000000000000A /* Debug getfactura */,
+				6F000000000000000000000B /* Release getfactura */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F000000000000000000000C /* Comun en Logica */ = {isa = PBXBuildFile; productRef = 6F000000000000000000000D /* Comun para Logica */; };
+		6F000000000000000000000D /* Comun para Logica */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Comun;
+		};
+		6F000000000000000000000E /* Apoyo en Logica */ = {isa = PBXBuildFile; productRef = 6F000000000000000000000F /* Apoyo para Logica */; };
+		6F000000000000000000000F /* Apoyo para Logica */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Apoyo;
+		};
+		6F0000000000000000000010 /* producto Logica */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = Logica.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		6F0000000000000000000011 /* carpeta Logica */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ../comun/Tests/ComunTests;
+			sourceTree = "<group>";
+		};
+		6F0000000000000000000012 /* fuentes Logica */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000013 /* bibliotecas Logica */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F000000000000000000000C /* Comun en Logica */,
+				6F000000000000000000000E /* Apoyo en Logica */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000014 /* recursos Logica */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000016 /* target Logica */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F0000000000000000000015 /* configuraciones Logica */;
+			buildPhases = (
+				6F0000000000000000000012 /* fuentes Logica */,
+				6F0000000000000000000013 /* bibliotecas Logica */,
+				6F0000000000000000000014 /* recursos Logica */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6F0000000000000000000011 /* carpeta Logica */,
+			);
+			name = Logica;
+			packageProductDependencies = (
+				6F000000000000000000000D /* Comun para Logica */,
+				6F000000000000000000000F /* Apoyo para Logica */,
+			);
+			productName = Logica;
+			productReference = 6F0000000000000000000010 /* producto Logica */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6F0000000000000000000017 /* Debug Logica */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone.logica;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		6F0000000000000000000018 /* Release Logica */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone.logica;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		6F0000000000000000000015 /* configuraciones Logica */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F0000000000000000000017 /* Debug Logica */,
+				6F0000000000000000000018 /* Release Logica */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F0000000000000000000019 /* producto Recorrido */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = Recorrido.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		6F000000000000000000001A /* carpeta Recorrido */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests/Recorrido;
+			sourceTree = "<group>";
+		};
+		6F000000000000000000001B /* fuentes Recorrido */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F000000000000000000001C /* bibliotecas Recorrido */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F000000000000000000001D /* recursos Recorrido */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000020 /* target Recorrido */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F000000000000000000001E /* configuraciones Recorrido */;
+			buildPhases = (
+				6F000000000000000000001B /* fuentes Recorrido */,
+				6F000000000000000000001C /* bibliotecas Recorrido */,
+				6F000000000000000000001D /* recursos Recorrido */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F000000000000000000001F /* Recorrido usa getfactura */,
+			);
+			fileSystemSynchronizedGroups = (
+				6F000000000000000000001A /* carpeta Recorrido */,
+			);
+			name = Recorrido;
+			packageProductDependencies = (
+			);
+			productName = Recorrido;
+			productReference = 6F0000000000000000000019 /* producto Recorrido */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		6F0000000000000000000021 /* Debug Recorrido */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone.recorrido;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = getfactura;
+			};
+			name = Debug;
+		};
+		6F0000000000000000000022 /* Release Recorrido */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone.recorrido;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = getfactura;
+			};
+			name = Release;
+		};
+		6F000000000000000000001E /* configuraciones Recorrido */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F0000000000000000000021 /* Debug Recorrido */,
+				6F0000000000000000000022 /* Release Recorrido */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F0000000000000000000024 /* aviso de getfactura */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F0000000000000000000023 /* proyecto */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F0000000000000000000009;
+			remoteInfo = getfactura;
+		};
+		6F000000000000000000001F /* Recorrido usa getfactura */ = {
+			isa = PBXTargetDependency;
+			target = 6F0000000000000000000009 /* target getfactura */;
+			targetProxy = 6F0000000000000000000024 /* aviso de getfactura */;
+		};
+		6F0000000000000000000039 /* producto Mando */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = Mando.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		6F000000000000000000003A /* carpeta Mando */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests/Mando;
+			sourceTree = "<group>";
+		};
+		6F000000000000000000003B /* fuentes Mando */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F000000000000000000003C /* bibliotecas Mando */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F000000000000000000003D /* recursos Mando */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0000000000000000000040 /* target Mando */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F000000000000000000003E /* configuraciones Mando */;
+			buildPhases = (
+				6F000000000000000000003B /* fuentes Mando */,
+				6F000000000000000000003C /* bibliotecas Mando */,
+				6F000000000000000000003D /* recursos Mando */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F000000000000000000003F /* Mando usa getfactura */,
+			);
+			fileSystemSynchronizedGroups = (
+				6F000000000000000000003A /* carpeta Mando */,
+			);
+			name = Mando;
+			packageProductDependencies = (
+			);
+			productName = Mando;
+			productReference = 6F0000000000000000000039 /* producto Mando */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		6F0000000000000000000041 /* Debug Mando */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone.mando;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = getfactura;
+			};
+			name = Debug;
+		};
+		6F0000000000000000000042 /* Release Mando */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = cl.getfactura.iphone.mando;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = getfactura;
+			};
+			name = Release;
+		};
+		6F000000000000000000003E /* configuraciones Mando */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F0000000000000000000041 /* Debug Mando */,
+				6F0000000000000000000042 /* Release Mando */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F0000000000000000000044 /* aviso de getfactura */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F0000000000000000000023 /* proyecto */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F0000000000000000000009;
+			remoteInfo = getfactura;
+		};
+		6F000000000000000000003F /* Mando usa getfactura */ = {
+			isa = PBXTargetDependency;
+			target = 6F0000000000000000000009 /* target getfactura */;
+			targetProxy = 6F0000000000000000000044 /* aviso de getfactura */;
+		};
+		6F0000000000000000000025 /* productos */ = {
+			isa = PBXGroup;
+			children = (
+				6F0000000000000000000003 /* producto getfactura */,
+				6F0000000000000000000010 /* producto Logica */,
+				6F0000000000000000000019 /* producto Recorrido */,
+				6F0000000000000000000039 /* producto Mando */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6F0000000000000000000026 /* raiz */ = {
+			isa = PBXGroup;
+			children = (
+				6F0000000000000000000004 /* carpeta getfactura */,
+				6F0000000000000000000011 /* carpeta Logica */,
+				6F000000000000000000001A /* carpeta Recorrido */,
+				6F000000000000000000003A /* carpeta Mando */,
+				6F0000000000000000000025 /* productos */,
+			);
+			sourceTree = "<group>";
+		};
+		6F0000000000000000000027 /* comun */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../comun;
+		};
+		6F0000000000000000000028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LIBRARY_SEARCH_PATHS = "$(GETFACTURA_LIB)";
+				MARKETING_VERSION = 0.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6F0000000000000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LIBRARY_SEARCH_PATHS = "$(GETFACTURA_LIB)";
+				MARKETING_VERSION = 0.1;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6F000000000000000000002A /* configuraciones */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F0000000000000000000028 /* Debug */,
+				6F0000000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6F0000000000000000000023 /* proyecto */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				TargetAttributes = {
+					6F0000000000000000000020 = {
+						TestTargetID = 6F0000000000000000000009;
+					};
+					6F0000000000000000000040 = {
+						TestTargetID = 6F0000000000000000000009;
+					};
+				};
+			};
+			buildConfigurationList = 6F000000000000000000002A /* configuraciones */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = 6F0000000000000000000026 /* raiz */;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6F0000000000000000000027 /* comun */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6F0000000000000000000025 /* productos */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6F0000000000000000000009 /* target getfactura */,
+				6F0000000000000000000016 /* target Logica */,
+				6F0000000000000000000020 /* target Recorrido */,
+				6F0000000000000000000040 /* target Mando */,
+			);
+		};
+	};
+	rootObject = 6F0000000000000000000023 /* proyecto */;
+}

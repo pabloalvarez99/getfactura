@@ -1,0 +1,29 @@
+[package]
+name = "getfactura-fiscal"
+description = "Documentos tributarios de prueba: XML, timbre, firma y PDF"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+getfactura-domain.workspace = true
+base64.workspace = true
+pdf-writer.workspace = true
+# hazmat: solo para las llaves de 512 bits de los folios inventados, como las del ejemplo oficial.
+rsa = { workspace = true, features = ["hazmat", "pkcs1v15"] }
+rust_decimal.workspace = true
+sha1.workspace = true
+thiserror.workspace = true
+time.workspace = true
+x509-cert.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+getrandom.workspace = true
+rxing = { workspace = true, features = ["decoders", "encoding_rs", "pdf417"] }
+tempfile.workspace = true

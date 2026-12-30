@@ -1,0 +1,23 @@
+[package]
+name = "getfactura-pruebas"
+description = "Pruebas de recorrido y ataques contra el binario real"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+getfactura-domain.workspace = true
+getfactura-storage.workspace = true
+rusqlite.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+ureq.workspace = true

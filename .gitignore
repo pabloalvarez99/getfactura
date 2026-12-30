@@ -1,0 +1,21 @@
+/target
+*.db
+*.db-shm
+*.db-wal
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# notas de trabajo
+AVANCE.md
+__pycache__/
+
+# archivos del SII: los baja herramientas/bajar-sii.py
+crates/fiscal/esquemas/dte/
+crates/fiscal/esquemas/boleta/
+crates/fiscal/tests/oficial/

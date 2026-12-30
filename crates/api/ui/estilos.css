@@ -1,0 +1,248 @@
+/* Identidad: libro de cuentas. Papel marfil, tinta y un verde propio; la letra con remates es para títulos y totales.
+   Sin fuentes ni imágenes de afuera. */
+:root {
+  color-scheme: light dark;
+  --titulo: ui-serif, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', Georgia, serif;
+  --tinta: #1d2621;
+  --suave: #4d5a52;
+  --fondo: #f6f3ea;
+  --papel: #fffdf8;
+  --linea: #d8d2c2;
+  --borde: #6f766c;
+  --acento: #14604a;
+  --acento-fuerte: #0e4636;
+  --sobre-acento: #fff;
+  --tenue: #e7efe8;
+  --rojo: #9f1d20;
+  --rojo-tenue: #fbeae7;
+  --ambar: #805300;
+  --apagado: #e9e6dc;
+  --sombra: 0 1px 2px rgb(40 35 20 / .07), 0 6px 18px -12px rgb(40 35 20 / .25);
+}
+/* solo en pantalla: en papel sale siempre claro */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --tinta: #e8ebe4;
+    --suave: #aab6ac;
+    --fondo: #111613;
+    --papel: #19201c;
+    --linea: #2f3a33;
+    --borde: #7f8c82;
+    --acento: #74cfae;
+    --acento-fuerte: #95dec2;
+    --sobre-acento: #06231a;
+    --tenue: #1f2f28;
+    --rojo: #ff9d96;
+    --rojo-tenue: #3a2321;
+    --ambar: #e5b45a;
+    --apagado: #252c28;
+    --sombra: none;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+main, #franja, #cabecera > * { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+main { padding-bottom: 10rem; }
+html { scroll-padding: 6rem 0 9rem; } /* el foco nunca queda detrás de la barra, y arriba se ve el nombre del campo */
+h1, h2 { font-family: var(--titulo); font-weight: 700; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: .25rem 0 1rem; }
+h2 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 .5rem; }
+p { margin: 0 0 .75rem; }
+
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+h1:focus-visible { outline: none; }
+
+/* cabecera */
+#cabecera { background: var(--papel); border-top: 4px solid var(--acento); border-bottom: 1px solid var(--linea); }
+.linea { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; min-height: 60px; }
+/* con la letra al doble, la cuenta y «Salir» bajan a otro renglón en vez de partir el nombre */
+.linea .nombre { flex: 1 1 8rem; min-width: 0; font-family: var(--titulo); font-size: 1.15rem; }
+.linea .nombre::before { content: ''; display: inline-block; width: 1.25em; height: 1.25em; margin-right: .5rem; vertical-align: -.25em; background: url('/icono.svg') center / contain no-repeat; }
+.cuenta { color: var(--suave); max-width: 35%; }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+nav a {
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  color: var(--acento); text-decoration: none; border-bottom: 3px solid transparent;
+}
+nav a:hover { text-decoration: underline; }
+nav a[aria-current] { border-color: var(--acento); font-weight: 600; }
+
+/* botones */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: .5rem 1rem;
+  font: inherit; font-weight: 600; text-align: center; text-decoration: none;
+  color: var(--sobre-acento); background: var(--acento); border: 1px solid var(--acento); border-radius: 8px; cursor: pointer;
+}
+.boton:hover { background: var(--acento-fuerte); }
+.boton.secundario, .boton.peligro { background: var(--papel); color: var(--acento); }
+.boton.secundario:hover { background: var(--tenue); }
+.boton.peligro { color: var(--rojo); border-color: var(--rojo); }
+.boton.peligro:hover { background: var(--rojo-tenue); }
+.boton:disabled { color: var(--suave); background: var(--apagado); border-color: var(--linea); cursor: default; }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.acciones:empty { display: none; }
+/* fija abajo: nada de lo que llega tarde puede mover el botón de guardar */
+.barra {
+  position: fixed; z-index: 1; bottom: 0; left: 0; right: 0; margin: 0;
+  padding: .75rem max(1rem, calc((100% - 60rem) / 2 + 1rem));
+  background: var(--papel); border-top: 1px solid var(--linea);
+}
+@media (max-width: 30rem) { .barra .boton { flex: 1 1 0; } }
+/* el total a la vista mientras se escribe; un aviso ocupa su lugar hasta la próxima tecla */
+.barra p { flex: 1 0 100%; margin: 0; font-weight: 700; }
+.barra p:empty, .barra p:not(:empty) + p { display: none; }
+@media (max-height: 20rem), (max-width: 20rem) and (max-height: 30rem) { .barra { position: static; } } /* con la letra al doble taparía media pantalla */
+
+/* formularios */
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.bloque > section { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 1.25rem 1rem; margin-bottom: 1rem; box-shadow: var(--sombra); }
+.campo { margin-bottom: 1rem; min-width: 0; max-width: 32rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input, select, textarea {
+  width: 100%; min-height: 44px; padding: .5rem .75rem;
+  font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--borde); border-radius: 6px;
+}
+[aria-invalid] { border: 2px solid var(--rojo); }
+.ayuda { color: var(--suave); font-size: .925rem; margin: 0 0 .25rem; }
+.error-campo { color: var(--rojo); font-weight: 600; margin: .25rem 0 0; }
+.error-campo:empty { margin: 0; }
+
+.caja { background: var(--papel); border: 1px solid var(--linea); border-left: 4px solid var(--acento); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+.caja > :last-child { margin-bottom: 0; }
+.caja.falla { border-left-color: var(--rojo); }
+.caja.falta { border-left-color: var(--ambar); }
+.caja ul { margin: 0; padding-left: 1.25rem; }
+
+/* listas */
+.filtros { margin-top: 1rem; }
+.lista { list-style: none; margin: 0 0 1rem; padding: 0; }
+.lista li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+.lista li > a { flex: 1 1 20rem; min-width: 0; }
+.lista form { display: contents; } /* el botón va al lado; lo que falla, abajo y a todo el ancho */
+.lista form .caja { flex: 1 0 100%; margin: 0; }
+.lista form .boton { min-width: 9rem; } /* «Duplicando…» no lo agranda */
+.lista a, .opcion {
+  display: flex; flex-wrap: wrap; gap: .1rem 1rem; width: 100%; min-height: 44px; padding: .75rem 1rem;
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-radius: 10px;
+}
+.lista a { box-shadow: var(--sombra); }
+.lista a:hover, .opcion:hover { border-color: var(--acento); }
+.lista .monto { font-family: var(--titulo); font-size: 1.1rem; font-weight: 700; }
+.lista strong { flex: 1 1 60%; min-width: 0; color: var(--acento); }
+.lista .ayuda { margin: 0; }
+.vendido { flex: 1 0 100%; min-width: 0; display: flex; white-space: pre; }
+.vendido > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.vendido > :nth-child(2) { flex: none; }
+.monto { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* planilla */
+.ayuda + .boton { margin-top: .5rem; }
+.casilla { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin-bottom: .75rem; }
+.casilla input { flex: none; width: 1.5rem; min-height: 1.5rem; margin: 0; accent-color: var(--acento); }
+.por-crear details { flex: 1; min-width: 0; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; }
+.por-crear summary { min-height: 44px; padding: .75rem 1rem; cursor: pointer; border-radius: 8px; }
+.por-crear .fila { display: inline-flex; flex-wrap: wrap; gap: .1rem 1rem; width: calc(100% - 1.5rem); vertical-align: top; }
+.por-crear .fila > :nth-child(3), .situacion { flex: 1 0 100%; min-width: 0; }
+.situacion { font-weight: 600; color: var(--ambar); }
+.dentro { padding: 0 1rem 1rem 2.25rem; }
+.dentro ul { margin: 0 0 .75rem; padding: 0; list-style: none; }
+.dentro li { display: block; }
+.dentro .ayuda { display: block; }
+/* el total y el botón quedan a la vista también con la letra al doble */
+.barra.carga p:not(:empty) { display: block; }
+@media (min-height: 20rem), (min-width: 20rem) { .barra.carga { position: fixed; } }
+html:has(.barra.carga) { scroll-padding-bottom: 13rem; }
+main:has(.barra.carga) { padding-bottom: 14rem; }
+
+/* alto fijo: cuando llegan los clientes, lo de abajo no se corre */
+/* el aire de 6 px deja ver el foco completo dentro de la zona que se desplaza */
+.elegir .resultados { height: 15rem; overflow-y: auto; margin: 0 -6px; padding: 6px; }
+
+/* ítems y totales */
+.item { border: 1px solid var(--linea); border-radius: 8px; padding: .5rem 1rem 1rem; margin-bottom: 1rem; }
+.item legend { font-weight: 600; padding: 0 .25rem; }
+.item .campo { max-width: none; }
+.pie { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+p[role='status'].ayuda { min-height: 1.5em; }
+.importe { margin: 0; font-weight: 600; min-width: 0; }
+.totales { margin: 0; }
+.totales div { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
+.totales dd { margin: 0; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.total { font-family: var(--titulo); font-size: 1.4rem; font-weight: 700; margin: .5rem 0 0; }
+.totales .total { border-top: 2px solid var(--tinta); }
+
+/* vista previa */
+.datos { margin: 0 0 1rem; }
+.datos dt { color: var(--suave); font-size: .925rem; }
+.datos dd { margin: 0 0 .5rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+td, th { vertical-align: top; }
+.hoja { background: var(--papel); border: 1px solid var(--linea); box-shadow: var(--sombra); }
+.hoja > tbody > tr > td { padding: 1rem; }
+.marca { padding: .75rem 1rem; text-align: center; font-size: 1.15rem; font-weight: 700; color: #333; border: 3px solid #333; }
+.detalle { margin-bottom: 1rem; }
+.detalle th { text-align: left; border-bottom: 2px solid var(--tinta); }
+.detalle th.monto { text-align: right; }
+.detalle th:last-child { width: 38%; }
+.detalle td { padding: .5rem 0; border-bottom: 1px solid var(--linea); }
+.detalle .ayuda { display: block; }
+.notas { white-space: pre-wrap; }
+
+/* avisos y diálogos */
+/* tiene su lugar entre la cabecera y el título: no tapa nada, y nada se corre cuando llega o se va */
+#franja { min-height: 2.5rem; padding-top: .5rem; padding-bottom: .5rem; }
+#aviso { margin: 0; font-weight: 600; color: var(--acento); }
+/* solo para el lector de pantalla */
+.voz { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+dialog { width: min(30rem, calc(100vw - 2rem)); padding: 1.25rem; color: inherit; border: 1px solid var(--borde); border-radius: 8px; }
+dialog { background: var(--papel); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+
+/* movimiento sobrio: solo bordes y sombra, y nada para quien pide quietud */
+@media (prefers-reduced-motion: no-preference) {
+  .boton, .lista a, .opcion, input, select, textarea { transition: border-color .15s, box-shadow .15s; }
+}
+
+/* la vista previa es una hoja de papel: clara también de noche */
+.hoja {
+  color-scheme: light; color: #1d2621;
+  --tinta: #1d2621; --suave: #4d5a52; --papel: #fff; --linea: #d8d2c2; --acento: #14604a;
+}
+
+@media (min-width: 48rem) {
+  .filtros { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+  .item { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1rem; align-items: start; }
+  .item .descripcion { grid-column: span 6; }
+  .item .cantidad, .item .precio { grid-column: span 3; }
+  .item .tipo, .item .rebaja, .item .impuesto { grid-column: span 4; }
+  .pie { grid-column: 1 / -1; }
+  .resumen > *, .hoja .totales { max-width: 24rem; margin-left: auto; }
+  .partes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+/* lo que sale en papel cuando la vista no es un documento */
+#papel { display: none; }
+
+@page { margin: 15mm; }
+@media print {
+  body { background: none; font-size: 10.5pt; }
+  #cabecera, #franja, dialog, main > :not(.hoja) { display: none; }
+  body:not(:has(.hoja)) #papel { display: block; }
+  main { max-width: none; padding: 0; }
+  .hoja { border: 0; }
+  .hoja > tbody > tr > td { padding: 1rem 0; }
+  .detalle tr, .totales, .datos div { break-inside: avoid; }
+  .partes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+}

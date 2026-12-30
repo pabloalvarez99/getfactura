@@ -1,0 +1,1848 @@
+{
+ "nota": "entrada es el cuerpo de POST …/calculo y totales su respuesta (docs/contrato.md, secciones 2 y 8). Con repetir, el único ítem se repite esa cantidad de veces, y su línea también. cuenta es la cuenta hecha a mano.",
+ "casos": [
+  {
+   "nombre": "ejemplo del contrato",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Harina 25 kg",
+      "cantidad": "3",
+      "precio_unitario": "15990",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "10"
+      },
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Servicio exento",
+      "cantidad": "1",
+      "precio_unitario": "20000",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": "5"
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "47970",
+      "descuento": "4797",
+      "importe": "43173"
+     },
+     {
+      "bruto": "20000",
+      "descuento": "0",
+      "importe": "20000"
+     }
+    ],
+    "subtotal": "63173",
+    "descuento_global": "3159",
+    "neto": "41014",
+    "exento": "19000",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "41014",
+      "monto": "7793"
+     }
+    ],
+    "total": "67807"
+   },
+   "cuenta": [
+    "3 × 15990 = 47970",
+    "10 % de 47970 = 4797; queda 43173",
+    "exento: 20000",
+    "5 % de 43173 = 2158,65 → 2159; base 41014",
+    "5 % de 20000 = 1000; base 19000",
+    "19 % de 41014 = 7792,66 → 7793",
+    "41014 + 19000 + 7793 = 67807"
+   ]
+  },
+  {
+   "nombre": "sin items",
+   "entrada": {
+    "items": [],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [],
+    "total": "0"
+   },
+   "cuenta": [
+    "no hay líneas: todo es 0 y no se usa ningún impuesto"
+   ]
+  },
+  {
+   "nombre": "sin items con descuento global",
+   "entrada": {
+    "items": [],
+    "descuento_global": "10"
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [],
+    "total": "0"
+   },
+   "cuenta": [
+    "10 % de 0 = 0"
+   ]
+  },
+  {
+   "nombre": "solo IVA",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1000",
+      "descuento": "0",
+      "importe": "1000"
+     }
+    ],
+    "subtotal": "1000",
+    "descuento_global": "0",
+    "neto": "1000",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "1000",
+      "monto": "190"
+     }
+    ],
+    "total": "1190"
+   },
+   "cuenta": [
+    "19 % de 1000 = 190",
+    "1000 + 190 = 1190"
+   ]
+  },
+  {
+   "nombre": "solo exento",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "2",
+      "precio_unitario": "2500",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "5000",
+      "descuento": "0",
+      "importe": "5000"
+     }
+    ],
+    "subtotal": "5000",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "5000",
+    "impuestos": [],
+    "total": "5000"
+   },
+   "cuenta": [
+    "2 × 2500 = 5000",
+    "sin impuesto"
+   ]
+  },
+  {
+   "nombre": "mitad exacta en el bruto: 0,5 sube a 1",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "0.5",
+      "precio_unitario": "1",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1",
+      "descuento": "0",
+      "importe": "1"
+     }
+    ],
+    "subtotal": "1",
+    "descuento_global": "0",
+    "neto": "1",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "1",
+      "monto": "0"
+     }
+    ],
+    "total": "1"
+   },
+   "cuenta": [
+    "0,5 × 1 = 0,5 → 1",
+    "19 % de 1 = 0,19 → 0",
+    "total 1"
+   ]
+  },
+  {
+   "nombre": "mitad exacta en el bruto: 2,5 sube a 3",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "2.5",
+      "precio_unitario": "1",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "3",
+      "descuento": "0",
+      "importe": "3"
+     }
+    ],
+    "subtotal": "3",
+    "descuento_global": "0",
+    "neto": "3",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "3",
+      "monto": "1"
+     }
+    ],
+    "total": "4"
+   },
+   "cuenta": [
+    "2,5 × 1 = 2,5 → 3 (redondear al par daría 2)",
+    "19 % de 3 = 0,57 → 1",
+    "total 4"
+   ]
+  },
+  {
+   "nombre": "casi la mitad no sube",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "2.4999",
+      "descuento": null,
+      "impuesto": "exento"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "0.4999",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "2",
+      "descuento": "0",
+      "importe": "2"
+     },
+     {
+      "bruto": "0",
+      "descuento": "0",
+      "importe": "0"
+     }
+    ],
+    "subtotal": "2",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "2",
+    "impuestos": [],
+    "total": "2"
+   },
+   "cuenta": [
+    "2,4999 → 2 (redondear en dos pasos daría 3)",
+    "0,4999 → 0",
+    "total 2"
+   ]
+  },
+  {
+   "nombre": "mitad exacta en el descuento de línea",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "50",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "5"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "50",
+      "descuento": "3",
+      "importe": "47"
+     }
+    ],
+    "subtotal": "47",
+    "descuento_global": "0",
+    "neto": "47",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "47",
+      "monto": "9"
+     }
+    ],
+    "total": "56"
+   },
+   "cuenta": [
+    "5 % de 50 = 2,5 → 3; queda 47",
+    "19 % de 47 = 8,93 → 9",
+    "47 + 9 = 56"
+   ]
+  },
+  {
+   "nombre": "mitad exacta en el descuento global",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "250",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": "1"
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "250",
+      "descuento": "0",
+      "importe": "250"
+     }
+    ],
+    "subtotal": "250",
+    "descuento_global": "3",
+    "neto": "0",
+    "exento": "247",
+    "impuestos": [],
+    "total": "247"
+   },
+   "cuenta": [
+    "1 % de 250 = 2,5 → 3",
+    "250 − 3 = 247"
+   ]
+  },
+  {
+   "nombre": "mitad exacta en el impuesto",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "150",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "150",
+      "descuento": "0",
+      "importe": "150"
+     }
+    ],
+    "subtotal": "150",
+    "descuento_global": "0",
+    "neto": "150",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "150",
+      "monto": "29"
+     }
+    ],
+    "total": "179"
+   },
+   "cuenta": [
+    "19 % de 150 = 28,5 → 29 (redondear al par daría 28)",
+    "150 + 29 = 179"
+   ]
+  },
+  {
+   "nombre": "impuesto sobre el grupo, no por línea",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "3",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "3",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "3",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "3",
+      "descuento": "0",
+      "importe": "3"
+     },
+     {
+      "bruto": "3",
+      "descuento": "0",
+      "importe": "3"
+     },
+     {
+      "bruto": "3",
+      "descuento": "0",
+      "importe": "3"
+     }
+    ],
+    "subtotal": "9",
+    "descuento_global": "0",
+    "neto": "9",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "9",
+      "monto": "2"
+     }
+    ],
+    "total": "11"
+   },
+   "cuenta": [
+    "3 + 3 + 3 = 9",
+    "19 % de 9 = 1,71 → 2 (por línea daría 1 + 1 + 1 = 3)",
+    "9 + 2 = 11"
+   ]
+  },
+  {
+   "nombre": "descuento global por grupo, no sobre la suma",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "50",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "50",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": "1"
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "50",
+      "descuento": "0",
+      "importe": "50"
+     },
+     {
+      "bruto": "50",
+      "descuento": "0",
+      "importe": "50"
+     }
+    ],
+    "subtotal": "100",
+    "descuento_global": "2",
+    "neto": "49",
+    "exento": "49",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "49",
+      "monto": "9"
+     }
+    ],
+    "total": "107"
+   },
+   "cuenta": [
+    "IVA: 1 % de 50 = 0,5 → 1; base 49",
+    "exento: 1 % de 50 = 0,5 → 1; base 49",
+    "descuento global 1 + 1 = 2 (sobre 100 daría 1)",
+    "19 % de 49 = 9,31 → 9",
+    "49 + 49 + 9 = 107"
+   ]
+  },
+  {
+   "nombre": "cada línea se redondea antes de sumar",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "0.5",
+      "descuento": null,
+      "impuesto": "exento"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "0.5",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1",
+      "descuento": "0",
+      "importe": "1"
+     },
+     {
+      "bruto": "1",
+      "descuento": "0",
+      "importe": "1"
+     }
+    ],
+    "subtotal": "2",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "2",
+    "impuestos": [],
+    "total": "2"
+   },
+   "cuenta": [
+    "0,5 → 1 en cada línea",
+    "1 + 1 = 2 (sumar antes daría 1)"
+   ]
+  },
+  {
+   "nombre": "descuento en monto",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "2",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "500"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "2000",
+      "descuento": "500",
+      "importe": "1500"
+     }
+    ],
+    "subtotal": "1500",
+    "descuento_global": "0",
+    "neto": "1500",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "1500",
+      "monto": "285"
+     }
+    ],
+    "total": "1785"
+   },
+   "cuenta": [
+    "2 × 1000 = 2000",
+    "2000 − 500 = 1500",
+    "19 % de 1500 = 285",
+    "1500 + 285 = 1785"
+   ]
+  },
+  {
+   "nombre": "descuento en monto igual al bruto",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "1000"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1000",
+      "descuento": "1000",
+      "importe": "0"
+     }
+    ],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "0",
+      "monto": "0"
+     }
+    ],
+    "total": "0"
+   },
+   "cuenta": [
+    "1000 − 1000 = 0",
+    "la regla IVA se usó: sale con base 0 y monto 0"
+   ]
+  },
+  {
+   "nombre": "descuento en monto contra el bruto ya redondeado",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "2.5",
+      "precio_unitario": "1",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "3"
+      },
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "3",
+      "descuento": "3",
+      "importe": "0"
+     }
+    ],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [],
+    "total": "0"
+   },
+   "cuenta": [
+    "2,5 → 3; el descuento 3 no supera 3",
+    "3 − 3 = 0"
+   ]
+  },
+  {
+   "nombre": "descuento de línea de 100 %",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "4",
+      "precio_unitario": "990",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "100"
+      },
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "700",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "3960",
+      "descuento": "3960",
+      "importe": "0"
+     },
+     {
+      "bruto": "700",
+      "descuento": "0",
+      "importe": "700"
+     }
+    ],
+    "subtotal": "700",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "700",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "0",
+      "monto": "0"
+     }
+    ],
+    "total": "700"
+   },
+   "cuenta": [
+    "4 × 990 = 3960; 100 % es 3960; queda 0",
+    "exento 700",
+    "IVA de 0 = 0; total 700"
+   ]
+  },
+  {
+   "nombre": "descuento global de 100 %",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "500",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": "100"
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1000",
+      "descuento": "0",
+      "importe": "1000"
+     },
+     {
+      "bruto": "500",
+      "descuento": "0",
+      "importe": "500"
+     }
+    ],
+    "subtotal": "1500",
+    "descuento_global": "1500",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "0",
+      "monto": "0"
+     }
+    ],
+    "total": "0"
+   },
+   "cuenta": [
+    "subtotal 1500",
+    "descuento 1000 + 500 = 1500",
+    "total 0"
+   ]
+  },
+  {
+   "nombre": "porcentaje más chico permitido",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "5000",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "0.01"
+      },
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "5000",
+      "descuento": "1",
+      "importe": "4999"
+     }
+    ],
+    "subtotal": "4999",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "4999",
+    "impuestos": [],
+    "total": "4999"
+   },
+   "cuenta": [
+    "0,01 % de 5000 = 0,5 → 1",
+    "5000 − 1 = 4999"
+   ]
+  },
+  {
+   "nombre": "porcentaje con dos decimales",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "3",
+      "precio_unitario": "333",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "33.33"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "999",
+      "descuento": "333",
+      "importe": "666"
+     }
+    ],
+    "subtotal": "666",
+    "descuento_global": "0",
+    "neto": "666",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "666",
+      "monto": "127"
+     }
+    ],
+    "total": "793"
+   },
+   "cuenta": [
+    "3 × 333 = 999",
+    "33,33 % de 999 = 332,9667 → 333; queda 666",
+    "19 % de 666 = 126,54 → 127",
+    "666 + 127 = 793"
+   ]
+  },
+  {
+   "nombre": "el redondeo se come la línea",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "50"
+      },
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1",
+      "descuento": "1",
+      "importe": "0"
+     }
+    ],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [],
+    "total": "0"
+   },
+   "cuenta": [
+    "50 % de 1 = 0,5 → 1; queda 0"
+   ]
+  },
+  {
+   "nombre": "cantidad más chica permitida",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "0.0001",
+      "precio_unitario": "10000",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1",
+      "descuento": "0",
+      "importe": "1"
+     }
+    ],
+    "subtotal": "1",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "1",
+    "impuestos": [],
+    "total": "1"
+   },
+   "cuenta": [
+    "0,0001 × 10000 = 1"
+   ]
+  },
+  {
+   "nombre": "precio más chico distinto de cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "3",
+      "precio_unitario": "0.0001",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "0",
+      "descuento": "0",
+      "importe": "0"
+     }
+    ],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [],
+    "total": "0"
+   },
+   "cuenta": [
+    "3 × 0,0001 = 0,0003 → 0"
+   ]
+  },
+  {
+   "nombre": "cantidad con cuatro decimales",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1234.5678",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "1234568",
+      "descuento": "0",
+      "importe": "1234568"
+     }
+    ],
+    "subtotal": "1234568",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "1234568",
+    "impuestos": [],
+    "total": "1234568"
+   },
+   "cuenta": [
+    "1234,5678 × 1000 = 1234567,8 → 1234568"
+   ]
+  },
+  {
+   "nombre": "precio cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "5",
+      "precio_unitario": "0",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "0",
+      "descuento": "0",
+      "importe": "0"
+     }
+    ],
+    "subtotal": "0",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "0",
+      "monto": "0"
+     }
+    ],
+    "total": "0"
+   },
+   "cuenta": [
+    "5 × 0 = 0",
+    "IVA de 0 = 0"
+   ]
+  },
+  {
+   "nombre": "mezcla con todos los descuentos",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "2",
+      "precio_unitario": "12345.67",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "7.5"
+      },
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "3",
+      "precio_unitario": "999.99",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "1"
+      },
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": "2.5"
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "24691",
+      "descuento": "1852",
+      "importe": "22839"
+     },
+     {
+      "bruto": "3000",
+      "descuento": "1",
+      "importe": "2999"
+     }
+    ],
+    "subtotal": "25838",
+    "descuento_global": "646",
+    "neto": "22268",
+    "exento": "2924",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "22268",
+      "monto": "4231"
+     }
+    ],
+    "total": "29423"
+   },
+   "cuenta": [
+    "2 × 12345,67 = 24691,34 → 24691",
+    "7,5 % de 24691 = 1851,825 → 1852; queda 22839",
+    "3 × 999,99 = 2999,97 → 3000; menos 1 = 2999",
+    "2,5 % de 22839 = 570,975 → 571; base 22268",
+    "2,5 % de 2999 = 74,975 → 75; base 2924",
+    "subtotal 22839 + 2999 = 25838; descuento 571 + 75 = 646",
+    "19 % de 22268 = 4230,92 → 4231",
+    "22268 + 2924 + 4231 = 29423"
+   ]
+  },
+  {
+   "nombre": "grupos salteados se juntan",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "100",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "200",
+      "descuento": null,
+      "impuesto": "exento"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "300",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "100",
+      "descuento": "0",
+      "importe": "100"
+     },
+     {
+      "bruto": "200",
+      "descuento": "0",
+      "importe": "200"
+     },
+     {
+      "bruto": "300",
+      "descuento": "0",
+      "importe": "300"
+     }
+    ],
+    "subtotal": "600",
+    "descuento_global": "0",
+    "neto": "400",
+    "exento": "200",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "400",
+      "monto": "76"
+     }
+    ],
+    "total": "676"
+   },
+   "cuenta": [
+    "IVA: 100 + 300 = 400",
+    "exento 200",
+    "19 % de 400 = 76",
+    "400 + 200 + 76 = 676"
+   ]
+  },
+  {
+   "nombre": "cantidad y precio máximos",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "999999.9999",
+      "precio_unitario": "9999999999.9999",
+      "descuento": null,
+      "impuesto": "exento"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "9999999998999900",
+      "descuento": "0",
+      "importe": "9999999998999900"
+     }
+    ],
+    "subtotal": "9999999998999900",
+    "descuento_global": "0",
+    "neto": "0",
+    "exento": "9999999998999900",
+    "impuestos": [],
+    "total": "9999999998999900"
+   },
+   "cuenta": [
+    "(10^6 − 0,0001) × (10^10 − 0,0001) = 10^16 − 100 − 1000000 + 0,00000001",
+    "= 9999999998999900,00000001 → 9999999998999900"
+   ]
+  },
+  {
+   "nombre": "cien líneas al máximo con IVA",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "999999.9999",
+      "precio_unitario": "9999999999.9999",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "totales": {
+    "moneda": "CLP",
+    "lineas": [
+     {
+      "bruto": "9999999998999900",
+      "descuento": "0",
+      "importe": "9999999998999900"
+     }
+    ],
+    "subtotal": "999999999899990000",
+    "descuento_global": "0",
+    "neto": "999999999899990000",
+    "exento": "0",
+    "impuestos": [
+     {
+      "codigo": "iva",
+      "nombre": "IVA 19 %",
+      "tasa": "19",
+      "base": "999999999899990000",
+      "monto": "189999999980998100"
+     }
+    ],
+    "total": "1189999999880988100"
+   },
+   "cuenta": [
+    "cada línea: 9999999998999900",
+    "por 100 = 999999999899990000",
+    "19 % = 189999999980998100, exacto",
+    "suma = 1189999999880988100"
+   ],
+   "repetir": 100
+  },
+  {
+   "nombre": "cantidad cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "0",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "cantidad_invalida",
+   "cuenta": [
+    "debe ser mayor que 0"
+   ],
+   "mensaje_incluye": "Ítem 1"
+  },
+  {
+   "nombre": "cantidad negativa",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "-1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "cantidad_invalida",
+   "cuenta": [
+    "debe ser mayor que 0"
+   ],
+   "mensaje_incluye": "Ítem 1"
+  },
+  {
+   "nombre": "cantidad con cinco decimales",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1.00001",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "cantidad_invalida",
+   "cuenta": [
+    "máximo 4 decimales; no se recorta"
+   ]
+  },
+  {
+   "nombre": "cantidad sobre el límite",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1000000",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "cantidad_invalida",
+   "cuenta": [
+    "máximo 999999,9999"
+   ]
+  },
+  {
+   "nombre": "precio negativo en el segundo ítem",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "-1",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "precio_invalido",
+   "cuenta": [
+    "0 o más"
+   ],
+   "mensaje_incluye": "Ítem 2"
+  },
+  {
+   "nombre": "precio con cinco decimales",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "0.00001",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "precio_invalido",
+   "cuenta": [
+    "máximo 4 decimales; no se recorta a 0"
+   ]
+  },
+  {
+   "nombre": "precio sobre el límite",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "10000000000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "precio_invalido",
+   "cuenta": [
+    "máximo 9999999999,9999"
+   ]
+  },
+  {
+   "nombre": "porcentaje de línea cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "0"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "mayor que 0; sin descuento se manda null"
+   ]
+  },
+  {
+   "nombre": "porcentaje de línea sobre 100",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "100.01"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "hasta 100"
+   ]
+  },
+  {
+   "nombre": "porcentaje de línea con tres decimales",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "porcentaje",
+       "valor": "1.005"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "máximo 2 decimales"
+   ]
+  },
+  {
+   "nombre": "monto cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "0"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "mayor que 0"
+   ]
+  },
+  {
+   "nombre": "monto que supera el bruto por un peso",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "1001"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "1001 > 1000"
+   ]
+  },
+  {
+   "nombre": "monto con decimales en CLP",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "100.5"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "CLP no tiene decimales"
+   ]
+  },
+  {
+   "nombre": "monto sobre una línea de precio cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "0",
+      "descuento": {
+       "tipo": "monto",
+       "valor": "1"
+      },
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descuento_invalido",
+   "cuenta": [
+    "1 > 0"
+   ]
+  },
+  {
+   "nombre": "descuento global cero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": "0"
+   },
+   "error": "descuento_global_invalido",
+   "cuenta": [
+    "mayor que 0; sin descuento se manda null"
+   ]
+  },
+  {
+   "nombre": "descuento global sobre 100",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": "100.01"
+   },
+   "error": "descuento_global_invalido",
+   "cuenta": [
+    "hasta 100"
+   ]
+  },
+  {
+   "nombre": "descuento global con tres decimales",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": "10.001"
+   },
+   "error": "descuento_global_invalido",
+   "cuenta": [
+    "máximo 2 decimales"
+   ]
+  },
+  {
+   "nombre": "impuesto desconocido",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva_reducido"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "impuesto_invalido",
+   "cuenta": [
+    "el perfil CL solo tiene iva y exento"
+   ]
+  },
+  {
+   "nombre": "descripción vacía",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descripcion_invalida",
+   "cuenta": [
+    "de 1 a 200 caracteres"
+   ]
+  },
+  {
+   "nombre": "descripción solo con espacios",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "   ",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descripcion_invalida",
+   "cuenta": [
+    "se quitan los espacios de los bordes y queda vacía"
+   ]
+  },
+  {
+   "nombre": "descripción de 201 caracteres",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "ñññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññññ",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descripcion_invalida",
+   "cuenta": [
+    "201 > 200; se cuentan caracteres, no bytes"
+   ]
+  },
+  {
+   "nombre": "ciento un ítems",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "demasiados_items",
+   "cuenta": [
+    "máximo 100"
+   ],
+   "repetir": 101
+  },
+  {
+   "nombre": "dos errores en el mismo ítem: sale el primero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "",
+      "cantidad": "1",
+      "precio_unitario": "-1",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "descripcion_invalida",
+   "cuenta": [
+    "descripcion va antes que precio_unitario"
+   ]
+  },
+  {
+   "nombre": "errores en dos ítems: sale el del primero",
+   "entrada": {
+    "items": [
+     {
+      "descripcion": "Producto",
+      "cantidad": "1",
+      "precio_unitario": "-1",
+      "descuento": null,
+      "impuesto": "iva"
+     },
+     {
+      "descripcion": "Producto",
+      "cantidad": "0",
+      "precio_unitario": "1000",
+      "descuento": null,
+      "impuesto": "iva"
+     }
+    ],
+    "descuento_global": null
+   },
+   "error": "precio_invalido",
+   "cuenta": [
+    "los ítems se revisan en orden"
+   ],
+   "mensaje_incluye": "Ítem 1"
+  }
+ ]
+}

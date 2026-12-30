@@ -1,0 +1,5 @@
+getfactura: borradores de factura en tu computador. Gratis, sin cobro por documento. No emite facturas.
+Instalar: en esta carpeta, clic derecho, «Abrir en una terminal», escribe ./instalar.sh y aprieta Enter.
+Abrir: busca getfactura en el menú de aplicaciones. Se abre una ventana y tu navegador. Para cerrarlo, cierra esa ventana.
+Actualizar: cierra getfactura y corre ./instalar.sh de la carpeta nueva. Tus datos quedan igual.
+Quitar: escribe ./desinstalar.sh. Tus datos no se borran, y te dice dónde están.

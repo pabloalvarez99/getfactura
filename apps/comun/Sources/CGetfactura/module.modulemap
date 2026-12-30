@@ -1,0 +1,4 @@
+module CGetfactura {
+    header "../../../../crates/puente/getfactura.h"
+    export *
+}

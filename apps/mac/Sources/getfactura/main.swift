@@ -1,0 +1,3 @@
+import Ventana
+
+partir()
