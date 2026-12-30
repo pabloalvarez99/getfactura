@@ -1,5 +1,8 @@
 # getfactura
 
+[![CI](https://github.com/pabloalvarez99/getfactura/actions/workflows/ci.yml/badge.svg)](https://github.com/pabloalvarez99/getfactura/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 getfactura is a local Rust application for preparing and reviewing Chilean invoice drafts through a browser or an HTTP API.
 
 Prototype. Normal mode handles drafts only. The application does not issue tax-valid invoices or connect to Chile’s tax authority (SII). A separate `--prueba` mode generates synthetic tax documents in its own SQLite database.
