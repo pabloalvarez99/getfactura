@@ -4,7 +4,7 @@ Para quien nunca ha hecho el trámite. Al 2026-12-25. **Hoy getfactura no envía
 
 ## 1. ¿La empresa ya factura por internet?
 
-- **Sí, con un programa comprado:** para pasar a uno propio no se postula de nuevo, y se pueden usar las pruebas del SII [F16]. Nuestra opinión: conviene hacerlas igual.
+- **Sí, con un programa comprado:** para pasar a uno propio no se postula de nuevo, y se pueden usar las pruebas del SII [F16].
 - **Sí, con el gratis del SII:** si hay que postular o no, **SIN CONFIRMAR**. Pregúntale al SII.
 - **No:** hay que postular. Es lo que sigue.
 - **No sé:** pregúntale al contador, o míralo en sii.cl, en Factura electrónica.
@@ -28,9 +28,9 @@ Marca cada una. Si falta alguna, no se puede partir.
 | | Qué | Quién | Cuánto |
 |---|---|---|---|
 | 1 | **Postular** en sii.cl con el certificado, y decir quién administrará las facturas | Representante legal | **SIN CONFIRMAR** |
-| 2 | **Hacer los documentos de prueba** que pide el SII, sin rechazos ni reparos (observaciones del SII) | getfactura, cuando esté listo, contigo mirando | Hasta 2 meses desde que se bajan |
-| 3 | **Imitar tu operación:** documentos parecidos a los que haces de verdad, en cantidad y tipo. El manual de 2009 habla de 10 a 100 | getfactura, cuando esté listo | — |
-| 4 | **Responder** los documentos que el SII manda por correo | getfactura, cuando esté listo | — |
+| 2 | **Hacer los documentos de prueba** que pide el SII, sin rechazos ni reparos (observaciones del SII) | El programa que emite | Hasta 2 meses desde que se bajan |
+| 3 | **Imitar tu operación:** documentos parecidos a los que haces de verdad, en cantidad y tipo. El manual de 2009 habla de 10 a 100 | El programa que emite | — |
+| 4 | **Responder** los documentos que el SII manda por correo | El programa que emite | — |
 | 5 | **Mandar muestras** de cómo sale impreso | Tú | Cuántas: **SIN CONFIRMAR** |
 | 6 | **Declarar** que la empresa guarda, respalda y controla sus documentos | Representante legal | — |
 | 7 | **Esperar la autorización.** El SII dicta una resolución para esa empresa | SII | **SIN CONFIRMAR** |
@@ -42,4 +42,3 @@ Nada de esto vale como factura ni se paga impuesto por ello. Si pasan seis meses
 - Se piden los **folios**, que son los números de factura. Cada uno se usa una vez. Los de factura vencen a los seis meses.
 - **Una factura enviada no se borra.** Se corrige con una nota de crédito: otro documento, que la anula o le baja el monto.
 - Las facturas se guardan **seis años**.
-- Parte con pocas y compáralas con las del sistema gratis del SII. No dejes tu sistema de hoy hasta que calcen un mes.

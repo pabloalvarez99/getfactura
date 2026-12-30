@@ -1,6 +1,6 @@
-# Contrato fiscal, tanda A
+# Contrato fiscal
 
-Se suma al [contrato](./contrato.md), que manda en todo lo que aquí no se nombra. Alcance: **emisión completa con datos, certificados y folios inventados**. Las reglas del SII y sus enlaces están en [sii.md](./sii.md) y en `paridad.md`. Lo que no tiene fuente oficial dice **SIN CONFIRMAR** y vive en un solo lugar del código, para cambiarlo fácil.
+Se suma al [contrato](./contrato.md), que manda en todo lo que aquí no se nombra. Alcance: **emisión completa con datos, certificados y folios inventados**. Las reglas del SII y sus enlaces están en [sii.md](./sii.md). Lo que no tiene fuente oficial dice **SIN CONFIRMAR** y vive en un solo lugar del código, para cambiarlo fácil.
 
 ## 1. Lo que nunca pasa
 
@@ -34,7 +34,7 @@ Se suma al [contrato](./contrato.md), que manda en todo lo que aquí no se nombr
 | 61 | Nota de crédito | el del documento que corrige | como el documento que corrige | obligatoria |
 
 - El tipo se elige; no se adivina. Una 34 o 41 con un ítem afecto se rechaza, y una 33 o 39 con todos exentos también, con el tipo que corresponde en el mensaje.
-- Sin cliente, la boleta usa `66.666.666-6`. Su nota de crédito lleva ese mismo RUT y el nombre «Consumidor final»; que el SII lo quiera así es **SIN CONFIRMAR**. Sobre 135 UF la norma pide los datos del comprador: el valor de la UF no lo sabe el programa, así que en esta tanda solo se avisa en la guía.
+- Sin cliente, la boleta usa `66.666.666-6`. Su nota de crédito lleva ese mismo RUT y el nombre «Consumidor final»; que el SII lo quiera así es **SIN CONFIRMAR**. Sobre 135 UF la norma pide los datos del comprador: el valor de la UF no lo sabe el programa, así que no lo revisa.
 - Referencia: tipo, folio y fecha de un documento **guardado en esta base y de la misma empresa**, y qué hace: 1 anula, 2 corrige texto, 3 corrige montos.
 - **Lo que el esquema exige y hoy no se pide:** código de actividad económica del emisor (de 1 a 4, de 6 cifras); forma de pago en 33 y 34 (contado o crédito, sin valor supuesto: si falta, error); en boletas, el indicador de servicio, 3 (ventas y servicios).
 - **Fecha:** ni anterior a la del CAF ni posterior a hoy, según el reloj del equipo; si no, error que lo explica. El orden de los folios no depende del reloj.
@@ -57,11 +57,11 @@ Se suma al [contrato](./contrato.md), que manda en todo lo que aquí no se nombr
 ## 4. Folios
 
 - Un folio es de un **RUT**, no de una empresa de la base. Dos empresas con el mismo RUT no pueden emitir las dos, y el RUT queda fijo desde el primer CAF.
-- Un **CAF** es un rango de folios de un tipo, para un RUT. En esta tanda lo crea la autoridad de prueba: hasta 1.000 folios por vez.
+- Un **CAF** es un rango de folios de un tipo, para un RUT. Lo crea la autoridad de prueba: hasta 1.000 folios por vez.
 - Se usan de menor a mayor. Dos rangos del mismo RUT y tipo no se pueden cruzar.
 - **Emitir es una sola transacción** (`BEGIN IMMEDIATE`): validar → tomar el folio siguiente → armar, timbrar y firmar → guardar el documento → confirmar. Si algo falla o se corta la luz, no quedó nada y el folio sigue libre. Nada sale del programa antes de confirmar.
 - La base lo impide además por su cuenta: único (`rut_emisor`, `tipo`, `folio`), y disparadores que rechazan editar o borrar un documento, con `recursive_triggers=ON` para que `INSERT OR REPLACE` tampoco pueda.
-- La firma ocurre dentro de la transacción y ocupa la base: menos de 50 ms en 95 de cada 100, midiendo 1.000 seguidas, y la peor bajo 500 ms, en el Mac de referencia. La peor depende del disco, y 500 ms es el tope de «guardar» del sello. Si no se cumple, se dice y se rediseña; no se saca la firma de la transacción en silencio.
+- La firma ocurre dentro de la transacción y ocupa la base: menos de 50 ms en 95 de cada 100, midiendo 1.000 seguidas, y la peor bajo 500 ms, en el Mac de referencia. La peor depende del disco, y 500 ms es el tope de «guardar». Si no se cumple, se dice y se rediseña; no se saca la firma de la transacción en silencio.
 - **La marca.** Cada emisión, y cada vez que se reanuda, pone en la base una marca nueva de 16 bytes al azar, dentro de la misma transacción. Contar no alcanza: volver a una copia y emitir otra vez da la misma cuenta.
 - **El testigo.** Un archivo aparte lleva el número de la base, la marca vigente y la que se prepara, los últimos folios por tipo, y qué archivo es la base: su inodo, sin el número de disco, que en btrfs puede cambiar solo al reiniciar. Se escribe dos veces por emisión: **antes** de confirmar, «preparando A → B», y **después**, «listo B».
 - **El testigo se reconoce a sí mismo.** Se escribe siempre en un archivo nuevo, y lleva adentro el inodo y la fecha de creación de ese archivo. Uno viejo copiado encima conserva la fecha del que estaba, así que no calza: pausa. Si el disco no da la fecha de creación, queda solo el inodo, que puede repetirse: la guía lo dice.
@@ -100,14 +100,14 @@ Entre los folios conocidos van también los tipos que una empresa pidió y aquí
 ## 5. Llaves
 
 - Se guardan en la base cifradas con ChaCha20-Poly1305, con un nonce nuevo al azar en cada cifrado. El tipo, la empresa y el id van como datos asociados, para que no se puedan cambiar de lugar.
-- La **llave maestra**, 32 bytes al azar, la entrega quien abre el motor. En Linux: archivo `<base>.llave`, `0600`. En Mac e iPhone: el Llavero, solo en ese equipo, y tiene que estar antes de A5.
+- La **llave maestra**, 32 bytes al azar, la entrega quien abre el motor. En Linux: archivo `<base>.llave`, `0600`. En Mac e iPhone: el Llavero, solo en ese equipo.
 - Nunca se pisa una llave que ya está. Si no abre lo de esta base, se dice y no se crea otra encima.
 - El respaldo **no** la lleva y lo dice. **En otro equipo** se ve todo y la emisión queda en pausa. Al reanudar se crean llave, autoridad y certificado nuevos; los folios sin usar de antes quedan como perdidos y se piden otros. Los documentos anteriores no cambian y se siguen pudiendo revisar con su autoridad, que queda guardada como no vigente, sin su llave privada.
 - En memoria se borran al soltarlas (`zeroize`). `Debug` de esos tipos no muestra nada.
 
 ## 6. Estado
 
-Uno solo: `firmado`, «Documento de prueba, firmado en este equipo. Sin enviar». La base no admite otro. Los demás entran cuando exista la conexión, que todavía no está decidida.
+Uno solo: `firmado`, «Documento de prueba, firmado en este equipo. Sin enviar». La base no admite otro. Los del envío están en el [contrato del envío](./contrato-envio.md).
 
 «Anulado por la nota N° …» no es un estado: se mira en las referencias.
 
@@ -144,7 +144,7 @@ impl Caf { pub fn leer(xml: &[u8], autoridad: &AutoridadPublica) -> Result<Caf, 
 
 **El timbre en 80 mm cumple la medida.** El módulo mide 7,08 milésimas de pulgada, con 13 columnas; el SII pide 6,7 o más. Se lee desde la imagen del PDF a 203, 300 y 600 puntos por pulgada. A 203 no calza en puntos exactos, así que en una impresora térmica de esas puede salir borroso: **falta probarlo en papel**. El tope del timbre es de 1.028 bytes, también en carta.
 
-Dependencias permitidas, con versión fija en el Cargo.toml raíz: `rsa`, `sha1`, `x509-cert`, `base64`, `zeroize`, `chacha20poly1305`, `pdf-writer`. El PDF417 se escribe aquí: el crate `pdf417` no declara licencia. `rxing` (Apache-2.0), solo en pruebas, para leerlo de vuelta; de ahí sale también la tabla de patrones, con su aviso de licencia. Como un error de esa tabla no lo vería `rxing`, una muestra se lee además con el lector propio de macOS. `rsa` tiene un aviso conocido sobre medir tiempos (RUSTSEC-2023-0071): se firma con cegado y nunca se responde a un tercero por red en esta tanda; se vuelve a mirar en la tanda D.
+Dependencias permitidas, con versión fija en el Cargo.toml raíz: `rsa`, `sha1`, `x509-cert`, `base64`, `zeroize`, `chacha20poly1305`, `pdf-writer`. El PDF417 se escribe aquí: el crate `pdf417` no declara licencia. `rxing` (Apache-2.0), solo en pruebas, para leerlo de vuelta; de ahí sale también la tabla de patrones, con su aviso de licencia. Como un error de esa tabla no lo vería `rxing`, una muestra se lee además con el lector propio de macOS. `rsa` tiene un aviso conocido sobre medir tiempos (RUSTSEC-2023-0071): se firma con cegado y nunca se responde a un tercero por red; hay que volver a mirarlo antes de conectar.
 
 ## 8. Tablas (migración 3)
 
@@ -175,7 +175,7 @@ Si el equipo no está en hora de Chile continental (−3 o −4), se avisa al ar
 
 El XML y el PDF salen con `documento-de-prueba-` en el nombre del archivo.
 
-## 9 bis. Las apps (A5)
+## 9 bis. Las apps
 
 **El puente** gana una función. Lo demás sigue igual que en la sección 12 del contrato:
 
@@ -211,9 +211,9 @@ Getfactura *getfactura_abrir_prueba(const char *base, const GetfacturaLlavero *l
 - `documento`, `pedido` y `reanudacion` son el cuerpo de la ruta y llegan tal cual. Reintentar `emitir` pide el mismo texto con la misma clave.
 - **Dos diferencias con la ruta:** en la app hay una sola cuenta, dueña de todo, y no hay orden aparte. Por eso `folios` muestra los folios conocidos de **todas** las empresas de la base, y `reanudar` funciona como la orden del equipo. Si no, una copia de antes de pedir folios, que no sabe qué empresa los pidió, quedaría en pausa sin salida.
 - El huso se lee del sistema, igual en la API y en las apps, sin lanzar otro programa. Si se cambia con el programa abierto, puede no notarse hasta reiniciarlo.
-- **Fuera de A5:** recuperar un respaldo de una base de prueba desde la app. Todo ahí es inventado, y la orden de Linux ya lo hace.
+- **Fuera de alcance:** recuperar un respaldo de una base de prueba desde la app. Todo ahí es inventado, y la orden de Linux ya lo hace.
 
-**La llave en el Mac y el iPhone:** en el Llavero, solo en ese equipo y sin iCloud, una por base. **SIN CONFIRMAR:** que el Llavero protegido funcione en una app sin firmar; si no, queda el llavero de inicio de sesión, que entra en Time Machine y puede pedir permiso después de cada compilación. Se prueba y se escribe aquí lo que salga. La llave es de una base inventada: no abre nada real.
+**La llave en el Mac y el iPhone:** en el Llavero, solo en ese equipo y sin iCloud, una por base. **SIN CONFIRMAR:** que el Llavero protegido funcione en una app sin firmar; si no, queda el llavero de inicio de sesión, que entra en Time Machine y puede pedir permiso después de cada compilación. La llave es de una base inventada: no abre nada real.
 
 - **Las pruebas no tocan el Llavero de la persona.** Usan uno en memoria, o un archivo de llavero propio dentro de la carpeta de la prueba.
 - La carpeta del testigo se marca para que Time Machine no la copie. Si igual vuelve de un respaldo, pausa.
@@ -231,16 +231,14 @@ Getfactura *getfactura_abrir_prueba(const char *base, const GetfacturaLlavero *l
 - **En pausa:** se explica qué pasó en una frase, se pide el último folio que la persona vio de cada tipo, se muestra qué folios se saltarían y recién ahí se confirma.
 - Nunca aparecen «emitida», «enviada», «aceptada» ni «válida». Todo se puede hacer con teclado, y con la letra grande no se corta nada.
 
-## 10. Orden y pruebas que cierran
+## 10. Pruebas que lo cubren
 
-| Paso | Qué | Se cierra con |
-|---|---|---|
-| A1 | `fiscal`: XML de los seis tipos, marca, timbre y firma | `xmllint` contra los esquemas de 2026 y de boletas; `xmlsec1` revisa la firma; `openssl` revisa el timbre; el ejemplo oficial `F60T33` calza |
-| A2 | Almacén: llaves, CAF y folios | **Mil emisiones a la vez, desde varios hilos, con cortes en momentos al azar: ningún folio repetido ni perdido, y cada documento entero.** Cada fila de la tabla de la sección 4, con cortes entre cada escritura del testigo y con el disco lleno en la segunda. Un modelo que prueba todas las secuencias cortas de emitir, copiar, volver, reanudar y cortar, también a mitad de reanudar. Base vieja, copiada, de otro equipo, dos empresas con un RUT: pausa o rechazo |
-| A3 | Motor y rutas | Ataques entre empresas, roles, repetición y tamaños |
-| A4 | PDF417 y PDF | Se lee de vuelta con otro programa; muestras contra el manual del SII; marca en cada hoja |
-| A5 | Pantalla en Mac, y después iPhone | Recorrido con toques, y uso del programa real de punta a punta |
+| Qué | Cómo se prueba |
+|---|---|
+| `fiscal`: XML de los seis tipos, marca, timbre y firma | `xmllint` contra los esquemas de 2026 y de boletas; `xmlsec1` revisa la firma; `openssl` revisa el timbre; el ejemplo oficial `F60T33` calza |
+| Almacén: llaves, CAF y folios | **Mil emisiones a la vez, desde varios hilos, con cortes en momentos al azar: ningún folio repetido ni perdido, y cada documento entero.** Cada fila de la tabla de la sección 4, con cortes entre cada escritura del testigo y con el disco lleno en la segunda. Un modelo que prueba todas las secuencias cortas de emitir, copiar, volver, reanudar y cortar, también a mitad de reanudar. Base vieja, copiada, de otro equipo, dos empresas con un RUT: pausa o rechazo |
+| Motor y rutas | Ataques entre empresas, roles, repetición y tamaños |
+| PDF417 y PDF | Se lee de vuelta con otro programa; marca en cada hoja |
+| Pantalla del Mac | Recorrido del programa real de punta a punta |
 
-Los esquemas del SII se guardan en `crates/fiscal/esquemas/` con su dirección, fecha y huella. `xmllint`, `xmlsec1` y `openssl` son solo de las pruebas; si faltan, la prueba falla y lo dice.
-
-La revisión lo rompe aparte en cada paso.
+Los esquemas del SII no van en el repositorio: `herramientas/bajar-sii.py` los baja a `crates/fiscal/esquemas/` y comprueba sus sumas. `xmllint`, `xmlsec1` y `openssl` son solo de las pruebas; si faltan, la prueba falla y lo dice.

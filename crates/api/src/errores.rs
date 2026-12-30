@@ -219,10 +219,10 @@ mod pruebas {
         assert_eq!(vistos, 50);
     }
 
-    /// Los de la sección 2 del contrato de la tanda B.
+    /// Los de la sección 2 del contrato de planillas.
     #[test]
     fn cada_error_de_una_planilla_tiene_su_numero() {
-        let contrato = include_str!("../../../docs/contrato-tanda-b.md");
+        let contrato = include_str!("../../../docs/contrato-planillas.md");
         let nuevos = "Errores nuevos: `planilla_invalida` (422, el primero de la lista, al crear), \
                       `planilla_cambio` y `planilla_repetida` (409).";
         assert!(contrato.contains(nuevos), "cambió el contrato");

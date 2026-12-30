@@ -1,6 +1,6 @@
-# Contrato del envío al SII (etapa 2, sin conectarse)
+# Contrato del envío al SII, sin conectarse
 
-2026-12-25. Manda sobre el código de envío. Se programa contra un **servidor falso local**. Conectarse al SII, también a su ambiente de prueba, pide una decisión aparte. Fuentes al final; lo que no está en ellas dice **SIN CONFIRMAR**.
+El código de envío se ajusta a este documento y solo habla con un **servidor falso local**. No se conecta al SII, tampoco a su ambiente de prueba. Están el destino, los mensajes, el servidor falso y los estados en el almacén. El certificado en el Llavero (sección 7) y las pantallas son diseño, sin implementar. Fuentes al final; lo que no está en ellas dice **SIN CONFIRMAR**.
 
 ## 1. Lo que nunca pasa
 
@@ -20,7 +20,7 @@ Este contrato reemplaza dos frases de [contrato-fiscal.md](./contrato-fiscal.md)
 - **Límite:** si la persona armó un túnel en su propio equipo, lo que llega a `127.0.0.1` puede salir. No lo vemos.
 - `maullin` y `palena`, los servidores del SII, no están en el código ni en el binario. `www.sii.cl` sí, porque es parte del XML. Los manuales los usan también como nombre de espacio en los mensajes; aquí ese texto lo pone el destino. Una prueba busca esos nombres en el binario y falla si aparecen.
 - Solo sale lo que está en una base de prueba, con su marca. Una base normal no tiene estas funciones.
-- Encenderlo es otro cambio, con su revisión y una decisión aparte.
+- Encenderlo requiere otro cambio en el código.
 
 ## 3. La conversación, según los manuales
 
@@ -34,7 +34,7 @@ Este contrato reemplaza dos frases de [contrato-fiscal.md](./contrato-fiscal.md)
 
 - El manual escribe `multipart/form-data:` con dos puntos [E2]; usamos punto y coma, como el estándar. Cuál acepta el SII: **SIN CONFIRMAR**.
 - Tope: 2.000 documentos por envío [E6]. **Nosotros mandamos uno por envío:** el estado del envío solo da cantidades, y con uno se sabe de quién es la respuesta.
-- **Boletas (39 y 41): fuera por ahora.** Usan otros servidores, otro token y otro protocolo [E5]. Su documentación está en una página que no hemos abierto.
+- **Boletas (39 y 41): fuera por ahora.** Usan otros servidores, otro token y otro protocolo [E5]. Su documentación no se ha revisado.
 - Los manuales son de 2003 a 2021. Que sigan igual hoy: **SIN CONFIRMAR**. Sus ejemplos traen errores (`PRD` por `PDR`, `SDK` por `SOK`): mandan las listas, no los ejemplos.
 - El SII puede cortar el acceso y dice que no es para uso masivo [E6]. Uno por envío y preguntar seguido tienen ese costo: se revisa antes de conectar.
 
@@ -121,6 +121,8 @@ Tiene que saber hacer, a pedido: aceptado, con reparos, rechazado (esquema, firm
 
 ## 7. El certificado de verdad (Mac)
 
+Sin implementar.
+
 - Lo carga **la persona dueña, en su Mac**. Nadie más lo ve, y nadie lo pide por chat ni por correo.
 - Elige el archivo (`.p12` o `.pfx`) y escribe la clave en un campo oculto. La app lo lee en memoria y guarda la identidad en el **Llavero**, solo en ese equipo. No copia el archivo ni guarda la clave, y suelta las dos cosas apenas termina. Que no quede rastro en la memoria **no se puede asegurar** en Swift. Avisa que el archivo original sigue donde estaba.
 - La llave **no pasa al motor.** Cuando toque firmar, el motor entrega el resumen y el Llavero firma.
@@ -130,17 +132,13 @@ Tiene que saber hacer, a pedido: aceptado, con reparos, rechazado (esquema, firm
 - **SIN CONFIRMAR:** si el Llavero protegido sirve en una app sin firmar por Apple, y si al importar la identidad queda en el llavero de inicio de sesión, que entra en Time Machine: eso no sería «solo en ese equipo». Se prueba primero; si no sirve, se dice y se decide, no se rodea con un archivo.
 - Todo se prueba con certificados inventados.
 
-## 8. Orden y pruebas que cierran
+## 8. Pruebas que lo cubren
 
-| Paso | Qué | Se cierra con |
-|---|---|---|
-| E1 | Destino apagado y servidor falso | la prueba del binario; redirección, nombre, proxy y variables no logran salir |
-| E2 | Mensajes y lectura de respuestas | cada código de las listas; una respuesta rota, ajena o de otro envío no cambia el estado; el token no aparece en ningún lado |
-| E3 | Estados y reintentos en el almacén | mil envíos con cortes al azar en cada paso: **sin que la persona lo pida, el servidor falso nunca recibe un documento más de dos veces, y la segunda solo después de decir tres veces que no lo tenía**. Lo pedido por la persona se cuenta aparte. Los caminos del modelo de la revisión (`envio/modelo.py --casos`) corren contra el código. El modelo busca con más de cuatro salidas: con cuatro no se veía un segundo reenvío; ninguno queda sin estado ni sin salida. También: recuperar un respaldo, volver la base con `cp`, cambiar el reloj, y morir entre la respuesta y guardarla |
-| E4 | Certificado en el Llavero | buscar la llave y la clave en la carpeta, la base, el respaldo, los registros y las capturas: nada |
-| E5 | Pantalla | recorrido completo en el Mac, con cada estado |
-
-La revisión lo rompe aparte en cada paso.
+| Qué | Cómo se prueba |
+|---|---|
+| Destino apagado y servidor falso | la prueba del binario; redirección, nombre, proxy y variables no logran salir |
+| Mensajes y lectura de respuestas | cada código de las listas; una respuesta rota, ajena o de otro envío no cambia el estado; el token no aparece en ningún lado |
+| Estados y reintentos en el almacén | mil envíos con cortes al azar en cada paso: **sin que la persona lo pida, el servidor falso nunca recibe un documento más de dos veces, y la segunda solo después de decir tres veces que no lo tenía**. Lo pedido por la persona se cuenta aparte. Los caminos de un modelo aparte (`crates/domain/tests/caminos/caminos.txt`) corren contra el código. También: recuperar un respaldo, volver la base con `cp`, cambiar el reloj, y morir entre la respuesta y guardarla |
 
 ## Fuentes
 

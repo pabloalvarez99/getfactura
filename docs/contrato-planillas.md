@@ -1,12 +1,12 @@
-# Contrato de la tanda B, primera parte: repetir y cargar
+# Contrato de planillas: repetir y cargar
 
 Dos piezas que ahorran escribir: **duplicar** un borrador y **cargar una planilla**. Las dos terminan en borradores. Ninguna hace un documento, gasta un folio ni se conecta a nada.
 
-Rige `contrato.md`: mismos límites, errores, roles, claves de repetición y caracteres invisibles. Aquí va solo lo nuevo. Quedan para después: plantillas con nombre, clientes nuevos desde la planilla, logo y guía 52. Anular ya está en la tanda A.
+Rige `contrato.md`: mismos límites, errores, roles, claves de repetición y caracteres invisibles. Aquí va solo lo nuevo. Fuera de alcance: plantillas con nombre, clientes nuevos desde la planilla, logo y guía 52.
 
 ## 1. Duplicar un borrador
 
-- «Duplicar» está en cualquier borrador, también uno completo o descartado. Es un toque, y en Mac ⌘D.
+- «Duplicar» está en cualquier borrador, también uno completo o descartado. Es un toque.
 - Copia cliente, ítems, descuentos y notas. **La fecha es la de hoy** y el estado, `borrador`. No copia si ya tuvo un documento.
 - Los datos del cliente son los de hoy de su ficha. Los precios, los del borrador copiado.
 - No hay acción nueva en el motor: se lee uno y se crea otro, con clave de repetición. Dos toques seguidos hacen uno solo.
@@ -77,7 +77,7 @@ Una fila por ítem. La primera fila trae los títulos, en cualquier orden, sin d
 
 `POST /empresas/{e}/planillas/{p}/descartar`, acción `descartar_planilla`: descarta los que siguen con la versión con que se crearon, en estado `borrador`, y **sin ningún documento hecho desde ellos**. Responde cuántos descartó y cuántos dejó. Repetirla no cambia nada más.
 
-Tablas, en una migración nueva: `planillas` (`id` PK, `empresa_id`, `usuario_id`, `creada_en`) y `planilla_borradores` (`empresa_id`, `planilla_id`, `borrador_id`, `version`, `documento`, `huella`), con índice por empresa y huella. No se guarda el archivo. El número lo pone la que llegue primero a `main`: el envío tiene reservada la 4.
+Tablas, en una migración nueva: `planillas` (`id` PK, `empresa_id`, `usuario_id`, `creada_en`) y `planilla_borradores` (`empresa_id`, `planilla_id`, `borrador_id`, `version`, `documento`, `huella`), con índice por empresa y huella. No se guarda el archivo.
 
 `GET /empresas/{e}/planilla/ejemplo`, acción `planilla_de_ejemplo`: la planilla de ejemplo, con ventas inventadas y `precio` al final. Usa los RUT de hasta dos clientes de la empresa, para que al revisarla no dé error; si no hay ninguno, lleva RUT inventados y la pantalla dice que primero hay que crear el cliente. Se sabe por `rut_inventados: true` en la app, y por el encabezado `rut-inventados: true` en la API.
 
@@ -94,7 +94,7 @@ Errores nuevos: `planilla_invalida` (422, el primero de la lista, al crear), `pl
 - Con errores no hay botón de crear: hay lista de errores. Sin errores dice «Crear 40 borradores»; si algunos ya se cargaron, «Crear 1 borrador nuevo», y repetirlos todos es una casilla aparte.
 - Ese botón no tiene Enter y parte apagado un segundo, como en la pausa de folios.
 - «Descartar lo que cargué» se ofrece al terminar, y también al revisar una planilla ya cargada.
-- En el iPhone va duplicar. La planilla, no.
+- Las apps de Mac e iPhone todavía no tienen estas pantallas.
 - Ninguna pantalla dice «emitir» ni «factura hecha».
 
 ## 4. Pruebas que la cierran

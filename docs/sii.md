@@ -46,7 +46,7 @@ Quien ya está autorizado y cambia a software propio no postula de nuevo, pero p
 
 ## 3. Formato
 
-Tipos de factura y notas: **33** factura, **34** factura exenta, **56** nota de débito, **61** nota de crédito [F4]. El documento es un XML con folio, timbre electrónico y firma [F2]. La versión del formato es la 2.5, de febrero de 2026.
+Tipos de factura y notas: **33** factura, **34** factura exenta, **56** nota de débito, **61** nota de crédito [F4]. El documento es un XML con folio, timbre electrónico y firma [F2]. Este documento sigue el formato 2.5, de febrero de 2026. El 2026-12-30 el SII había reemplazado `schema_dte.zip` por uno que trae el formato 2.6, de diciembre de 2026: sus cambios **no se han revisado** aquí.
 
 ### Cálculo
 

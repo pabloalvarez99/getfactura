@@ -7,7 +7,7 @@ use crate::servidor::{CUERPO_MAXIMO, PLANILLA_MAXIMA};
 
 #[tokio::test]
 async fn son_las_del_contrato_y_revisan_el_rol() {
-    let contrato = include_str!("../../../../../docs/contrato-tanda-b.md");
+    let contrato = include_str!("../../../../../docs/contrato-planillas.md");
     let mut faltan = Vec::new();
     for (metodo, camino, quien) in como_en_el_contrato(tabla_de_planillas()) {
         assert_eq!(quien, "`editor`+", "{camino}");

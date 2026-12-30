@@ -1,8 +1,8 @@
 # Contrato de getfactura
 
-Este documento manda sobre el código. Solo lo cambia el orquestador. Si algo no calza, se pide el cambio; no se improvisa.
+El código se ajusta a este documento. Las pruebas leen varias de sus tablas y ejemplos: un cambio de comportamiento se escribe aquí en el mismo commit.
 
-Alcance: etapas 1 a 3. La emisión con datos inventados está en el [contrato fiscal](./contrato-fiscal.md); mientras no esté en `main`, no existe. No hay conexión con el SII. Ningún texto, estado o ruta dice «emitida», «enviada» o «aceptada» sin respuesta del SII.
+Alcance: borradores. Los documentos de prueba están en el [contrato fiscal](./contrato-fiscal.md), las planillas en el [contrato de planillas](./contrato-planillas.md) y el envío en el [contrato del envío](./contrato-envio.md). No hay conexión con el SII. Ningún texto, estado o ruta dice «emitida», «enviada» o «aceptada» sin respuesta del SII.
 
 ## 1. Reglas generales
 
@@ -333,7 +333,7 @@ El binario sirve, desde `crates/api/ui`, solo esta lista: `/` (`index.html`), `/
 
 ## 9. Tablas
 
-SQLite, tablas `STRICT`. `application_id = 0x47464143` («GFAC»). `user_version` es el número de migración. Una migración que ya está en `main` no se cambia nunca, ni en un espacio: `restaurar` compara el esquema exacto y un respaldo viejo saldría como dañado. Todo cambio va en una migración nueva.
+SQLite, tablas `STRICT`. `application_id = 0x47464143` («GFAC»). `user_version` es el número de migración. Una migración publicada no se cambia nunca, ni en un espacio: `restaurar` compara el esquema exacto y un respaldo viejo saldría como dañado. Todo cambio va en una migración nueva.
 
 | Tabla | Columnas |
 |---|---|
@@ -400,7 +400,7 @@ Al restaurar se borran todas las sesiones del respaldo: hay que entrar de nuevo.
 
 ## 11. Interfaces en Rust
 
-Las firmas son el acuerdo entre crates. Lo privado lo decide cada dueño.
+Las firmas son el acuerdo entre crates. Lo privado no es parte del contrato.
 
 Todos los tipos de datos son `Debug, Clone, PartialEq`, salvo `Perfil` (`Debug, Clone`). `Estado`, `Rol`, `Accion` y `TipoSesion` además `Copy, Eq`. `como_texto(self) -> &'static str` y `desde_texto(&str) -> Option<Self>`. Los errores implementan `std::error::Error`.
 
@@ -520,7 +520,7 @@ Toda función que recibe `empresa_id` lo pone en su consulta. `storage` guarda l
 
 ### `getfactura_motor`
 
-Lo que hace getfactura, sin servidor ni red. Lo usan la API y, más adelante, las apps de Mac e iPhone: **una regla se escribe una sola vez**. No depende de `axum`, `tokio` ni `argon2`. Es síncrono y `Send + Sync`.
+Lo que hace getfactura, sin servidor ni red. Lo usan la API y las apps de Mac e iPhone: **una regla se escribe una sola vez**. No depende de `axum`, `tokio` ni `argon2`. Es síncrono y `Send + Sync`.
 
 Recibe el mismo JSON de la sección 8 y devuelve las mismas formas, con los mismos `code` y mensajes de la sección 7. No sabe de HTTP: la API pone el número de estado y los encabezados.
 
@@ -580,9 +580,9 @@ Reglas para las dos partes:
 - El orden de las revisiones de la sección 5 no cambia. Con JSON malo y sin clave de repetición, primero sale el error del JSON.
 - Cuentas, claves, sesiones y miembros siguen en `crates/api`: las apps no los usan.
 
-### Diferencia con el plan
+### SQLite
 
-El plan nombraba `sqlx`. Se usa `rusqlite` con SQLite incluido: menos dependencias, transacciones directas y respaldo nativo.
+Se usa `rusqlite` con SQLite incluido: menos dependencias, transacciones directas y respaldo nativo.
 
 ## 12. Puente para las apps
 
