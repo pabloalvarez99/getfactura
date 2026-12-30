@@ -1,5 +1,5 @@
 //! Cargar una planilla ya leída: lo que se crearía, crearlo todo o nada, y descartarlo.
-//! Contrato de la tanda B, sección 2.
+//! Contrato de planillas, sección 2.
 
 use std::collections::HashMap;
 

@@ -1,5 +1,5 @@
 //! Leer una planilla guardada como CSV: de los bytes a los borradores que saldrían, o a todos sus
-//! errores con fila y columna. Contrato de la tanda B, sección 2.
+//! errores con fila y columna. Contrato de planillas, sección 2.
 
 mod celdas;
 mod valores;

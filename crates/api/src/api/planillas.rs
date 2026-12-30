@@ -1,4 +1,4 @@
-//! Cargar una planilla. Contrato de la tanda B, sección 2.
+//! Cargar una planilla. Contrato de planillas, sección 2.
 use axum::Json;
 use axum::extract::State;
 use axum::response::{IntoResponse, Response};

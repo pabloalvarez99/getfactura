@@ -517,7 +517,7 @@ for (const ancho of [390, 1280]) {
     await p.ve('No se pudo calcular el total');
     await p.quietos('cuando el cálculo falla');
 
-    // El caso del revisor: apretar mientras calcula y soltar cuando ya llegó el total.
+    // Apretar mientras calcula y soltar cuando ya llegó el total.
     const antes = p.pedidos('POST', '/calculo').length;
     lento('POST', '/calculo$');
     await p.escribir('Cantidad', '5', 0);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Achica los caminos dun modelo aparte. Sin dependencias.
+"""Achica los caminos de un modelo aparte, que no está en este repositorio. Sin dependencias.
 
   python3 modelo.py --casos --regla cierre | python3 juntar.py > caminos.txt
 

@@ -1,4 +1,4 @@
-//! Prueba 9 del contrato de la tanda B, contra el programa de verdad. Va sola en este archivo:
+//! Prueba 9 del contrato de planillas, contra el programa de verdad. Va sola en este archivo:
 //! mide tiempo, y otras pruebas a la vez cargarían el equipo.
 use std::time::{Duration, Instant};
 

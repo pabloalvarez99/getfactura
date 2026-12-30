@@ -1,4 +1,4 @@
-//! Mil envíos con el programa muerto de verdad. Contrato del envío, secciones 5, 6 y 8 (E3).
+//! Mil envíos con el programa muerto de verdad. Contrato del envío, secciones 5, 6 y 8.
 //!
 //! Son tres procesos: el programa que envía, el servidor falso y esta prueba, que mata al primero
 //! con SIGKILL en cualquier momento, pone copias encima y revisa. El programa y el servidor son

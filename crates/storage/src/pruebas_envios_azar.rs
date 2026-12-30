@@ -1,5 +1,5 @@
 //! Envíos con cortes al azar en cada paso, contra un servidor en memoria que cuenta lo que recibe.
-//! Contrato del envío, sección 8, E3: sin que la persona lo pida nunca recibe un documento más de
+//! Contrato del envío, sección 8: sin que la persona lo pida nunca recibe un documento más de
 //! dos veces, y la segunda solo después de decir tres veces, durante una hora, que no lo tenía.
 //!
 //! `GETFACTURA_ENVIOS` dice cuántos, y `GETFACTURA_SEMILLA` repite una corrida.

@@ -18,7 +18,7 @@ final class RecorridoTests: XCTestCase {
         if app.state == .runningForeground { print(app.debugDescription) }
     }
 
-    /// El encargo: abrir, escribir, Siguiente, precio, Guardar. Con la app recién instalada.
+    /// El primer borrador: abrir, escribir, Siguiente, precio, Guardar. Con la app recién instalada.
     func testElPrimerBorradorEnDosToques() throws {
         let app = abrir()
         esperarTeclado(app, "al abrir, sin tocar nada")

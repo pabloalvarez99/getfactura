@@ -1,4 +1,4 @@
-//! Leer una planilla: contrato de la tanda B, sección 2, y las pruebas 2, 3, 4, 5 y 10.
+//! Leer una planilla: contrato de planillas, sección 2, y las pruebas 2, 3, 4, 5 y 10.
 #![allow(clippy::unwrap_used)]
 
 use std::time::{Duration, Instant};

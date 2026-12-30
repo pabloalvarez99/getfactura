@@ -60,7 +60,7 @@ EXCEPCIONES = {
 # Lista hecha a mano para esta versión de Rust, mirando los .rlib que trae:
 # las piezas que usa `std` en Linux y la entrada de donde sale su texto en los
 # avisos de Rust. addr2line 0.25.1 no tiene entrada: se usa la de 0.24.2, cuyo
-# LICENSE-MIT es idéntico (comparado el 2026-12-23 con el paquete publicado).
+# LICENSE-MIT es idéntico (comparado con el paquete publicado).
 RUST_REVISADO = "1.95.0"
 PIEZAS_DE_STD = [
     ("addr2line", "0.25.1", "addr2line-0.24.2"),

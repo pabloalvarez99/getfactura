@@ -95,7 +95,7 @@ def ficha(cuerpo):
         datos[campo] = texto(cuerpo[campo], 0, 100, code, f"{nombre} puede tener hasta 100 caracteres.")
     datos["correo"] = texto(cuerpo["correo"], 0, 100, "correo_invalido", "El correo no es válido.")
     if datos["correo"] and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", datos["correo"]):
-        raise invalido("correo_invalido", "El correo no es válido. Ejemplo: nombre@negocio.cl")
+        raise invalido("correo_invalido", "El correo no es válido. Ejemplo: nombre@ejemplo.invalid")
     datos["telefono"] = texto(cuerpo["telefono"], 0, 30, "telefono_invalido", "El teléfono no es válido.")
     if not re.fullmatch(r"[\d +\-()]*", datos["telefono"]):
         raise invalido("telefono_invalido", "El teléfono solo puede llevar números, espacios, +, - y paréntesis.")

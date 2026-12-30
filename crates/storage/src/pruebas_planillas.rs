@@ -1,4 +1,4 @@
-//! Contrato de la tanda B, pruebas 6, 7, 8, 9, 11 y 12.
+//! Contrato de planillas, pruebas 6, 7, 8, 9, 11 y 12.
 #![allow(clippy::unwrap_used)]
 
 use std::io::{BufRead, BufReader};

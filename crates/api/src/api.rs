@@ -168,7 +168,7 @@ fn tabla() -> Vec<Ruta> {
     ]
 }
 
-/// Las de la sección 2 del contrato de la tanda B, y la planilla de ejemplo.
+/// Las de la sección 2 del contrato de planillas, y la planilla de ejemplo.
 fn tabla_de_planillas() -> Vec<Ruta> {
     vec![
         Ruta::nueva(

@@ -1,4 +1,4 @@
-//! Cargar una planilla: revisarla, crear sus borradores y descartarlos. Contrato de la tanda B,
+//! Cargar una planilla: revisarla, crear sus borradores y descartarlos. Contrato de planillas,
 //! sección 2.
 use getfactura_domain::Accion::Editar;
 use getfactura_domain::Moneda;

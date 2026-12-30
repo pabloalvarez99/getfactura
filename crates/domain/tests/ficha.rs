@@ -68,7 +68,7 @@ fn largos_limite() {
 #[test]
 fn correo() {
     let campo: Campo = |f| &mut f.correo;
-    let largo = |n: usize| format!("{}@b.cl", "a".repeat(n - 5));
+    let largo = |n: usize| format!("{}@b.invalid", "a".repeat(n - 10));
     for valor in [
         "",
         "a@b.c",

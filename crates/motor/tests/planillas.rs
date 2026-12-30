@@ -1,4 +1,4 @@
-//! Cargar una planilla con el motor directo. Contrato de la tanda B, sección 2.
+//! Cargar una planilla con el motor directo. Contrato de planillas, sección 2.
 use std::sync::Arc;
 
 use getfactura_domain::{Accion, Rol};
