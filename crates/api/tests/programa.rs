@@ -868,7 +868,8 @@ fn abrir_mira_la_nota_otra_vez_antes_de_mostrar() {
             conexion.read_exact(&mut letra).expect("leer");
             pedido.extend(letra);
         }
-        drop(nota);
+        // Soltar a mano: un hijo de otra prueba puede tener por un momento una copia del archivo.
+        nota.unlock().expect("soltar");
         let salud = r#"{"estado":"ok","base":"ok","version":"0.1.0"}"#;
         write!(conexion, "HTTP/1.1 200 OK\r\n\r\n{salud}").expect("responder");
     });
